@@ -1824,11 +1824,20 @@
             globalKrw,
             upbitKp: up ? ((up.price / globalKrw) - 1) * 100 : null,
             bithumbKp: bt ? ((bt.price / globalKrw) - 1) * 100 : null,
-            upbitVolKrw: up ? up.vol24h : 0
+            upbitVolKrw: up ? up.vol24h : 0,
+            bithumbVolKrw: bt ? bt.vol24h : 0
           });
         }
         state.kimchiList = rows;
-        state.sources.kimchi = { label: 'Upbit · Bithumb (김프)', status: 'live', detail: `${rows.length}종목 실시간` };
+        if (!upOk && btOk) {
+          state.kimchi.chartEx = 'bithumb';
+          document.querySelectorAll('.kimchi-ex-btn').forEach((x) => {
+            const active = x.dataset.kex === 'bithumb';
+            x.classList.toggle('chip-active', active);
+            x.classList.toggle('text-[var(--muted-foreground)]', !active);
+          });
+        }
+        state.sources.kimchi = { label: 'Upbit · Bithumb (김프)', status: 'live', detail: `${rows.length}종목 실시간${!upOk && btOk ? ' (빗썸)' : ''}` };
       }
 
       async function hydrateChainFlowTvlChanges() {
@@ -2132,7 +2141,9 @@
         const fngKo = { 'Extreme Fear': '극단적 공포', 'Fear': '공포', 'Neutral': '중립', 'Greed': '탐욕', 'Extreme Greed': '극단적 탐욕' }[state.fng.classification] || state.fng.classification;
         const fngTip = state.fng.value <= 25 ? '역발상 분할매수 관찰 구간' : (state.fng.value >= 75 ? '과열 경계 · 분할 익절 권장' : '방향성 탐색 중립 구간');
         const domTip = state.global.btcDom >= 56 ? 'BTC 강세 우위 (알트 선별 필수)' : '알트 순환매 유리 구간';
-        const btcKp = state.kimchiList.find((k) => k.symbol === 'BTC')?.upbitKp;
+        const btcKRow = state.kimchiList.find((k) => k.symbol === 'BTC');
+        const btcKp = btcKRow?.upbitKp != null ? btcKRow.upbitKp : btcKRow?.bithumbKp;
+        const btcKpLabel = btcKRow?.upbitKp != null ? 'BTC 업비트 김프 · 환율' : (btcKRow?.bithumbKp != null ? 'BTC 빗썸 김프 · 환율' : 'BTC 김프 · 환율');
 
         document.getElementById('overviewKpis').innerHTML = `
           <div class="surface-card rounded-xl p-3.5">
@@ -2159,7 +2170,7 @@
             <div class="text-xs text-[var(--muted-foreground)] tabular mt-1">7d BTC 상회 알트 ${altSeason}%</div>
           </div>
           <div class="surface-card rounded-xl p-3.5">
-            <div class="text-xs text-[var(--muted-foreground)]">BTC 업비트 김프 · 환율</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${btcKpLabel}</div>
             <div class="text-lg font-bold tabular mt-1" style="${btcKp != null ? (btcKp >= 4 ? 'color:var(--error)' : (btcKp < 0 ? 'color:var(--success)' : 'color:var(--warning)')) : ''}">${btcKp != null ? fmtPct(btcKp) : '—'}</div>
             <div class="text-xs text-[var(--muted-foreground)] tabular mt-1">USD/KRW ₩${Math.round(state.fxKrw).toLocaleString('ko-KR')}</div>
           </div>
@@ -2618,9 +2629,9 @@
                   <td class="py-2.5 px-2 text-right tabular font-medium">${fmtCurrency(p.liq, { compact: true })}</td>
                   <td class="py-2.5 px-2 text-right tabular text-[var(--muted-foreground)]">${p.fdv ? fmtCurrency(p.fdv, { compact: true }) : '—'}</td>
                   <td class="py-2.5 px-2">
-                    <div class="flex items-center justify-between text-xs tabular mb-0.5">
-                      <span style="color:${buyCol}; font-weight:600;">매수 ${p.buyPct.toFixed(0)}%</span>
-                      <span class="text-[var(--muted-foreground)]">${p.buys}/${p.sells}</span>
+                    <div class="flex items-center justify-between gap-1.5 text-xs tabular mb-0.5 whitespace-nowrap">
+                      <span class="shrink-0" style="color:${buyCol}; font-weight:600;">매수 ${p.buyPct.toFixed(0)}%</span>
+                      <span class="text-[var(--muted-foreground)]">${p.buys >= 1000 ? (p.buys / 1000).toFixed(1) + 'K' : p.buys}/${p.sells >= 1000 ? (p.sells / 1000).toFixed(1) + 'K' : p.sells}</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
                       <div class="h-full rounded-full" style="width:${Math.min(100, Math.max(0, p.buyPct)).toFixed(0)}%; background-color:${buyCol};"></div>
@@ -2804,15 +2815,18 @@
         document.getElementById('kimchiFxLabel').textContent = `₩${Math.round(state.fxKrw).toLocaleString('ko-KR')}`;
         const rows = state.kimchiList;
         const btc = rows.find((r) => r.symbol === 'BTC');
-        const valid = rows.filter((r) => r.upbitKp != null);
-        const avg = valid.length ? valid.reduce((s, r) => s + r.upbitKp, 0) / valid.length : 0;
-        const maxR = valid.length ? [...valid].sort((a, b) => b.upbitKp - a.upbitKp)[0] : null;
+        const hasUpbit = rows.some((r) => r.upbitKp != null);
+        const kpKey = hasUpbit ? 'upbitKp' : 'bithumbKp';
+        const exLabel = hasUpbit ? '업비트' : '빗썸';
+        const valid = rows.filter((r) => r[kpKey] != null);
+        const avg = valid.length ? valid.reduce((s, r) => s + r[kpKey], 0) / valid.length : 0;
+        const maxR = valid.length ? [...valid].sort((a, b) => b[kpKey] - a[kpKey])[0] : null;
         const kpCol = (v) => v == null ? 'color:var(--muted-foreground)' : (v >= 4 ? 'color:var(--error)' : (v < 0 ? 'color:var(--success)' : 'color:var(--warning)'));
 
         document.getElementById('kimchiKpis').innerHTML = `
-          <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">BTC 업비트 김프</div><div class="text-lg font-bold tabular mt-1" style="${kpCol(btc?.upbitKp)}">${btc?.upbitKp != null ? fmtPct(btc.upbitKp) : '—'}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">빗썸 ${btc?.bithumbKp != null ? fmtPct(btc.bithumbKp) : '—'}</div></div>
-          <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">추적 알트·밈 평균 김프</div><div class="text-lg font-bold tabular mt-1" style="${kpCol(avg)}">${fmtPct(avg)}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">${valid.length}종목 실시간</div></div>
-          <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">최고 김프 (과열 주의)</div><div class="text-lg font-bold tabular mt-1" style="${kpCol(maxR?.upbitKp)}">${maxR ? `${escapeHtml(maxR.symbol)} ${fmtPct(maxR.upbitKp)}` : '—'}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">가두리·입출금 중단 여부 확인</div></div>
+          <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">BTC ${exLabel} 김프</div><div class="text-lg font-bold tabular mt-1" style="${kpCol(btc?.[kpKey])}">${btc?.[kpKey] != null ? fmtPct(btc[kpKey]) : '—'}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">${hasUpbit ? `빗썸 ${btc?.bithumbKp != null ? fmtPct(btc.bithumbKp) : '—'}` : '업비트 일시 제한 · 빗썸 기준'}</div></div>
+          <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">추적 알트·밈 평균 김프</div><div class="text-lg font-bold tabular mt-1" style="${kpCol(avg)}">${fmtPct(avg)}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">${valid.length}종목 실시간 (${exLabel})</div></div>
+          <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">최고 김프 (과열 주의)</div><div class="text-lg font-bold tabular mt-1" style="${kpCol(maxR?.[kpKey])}">${maxR ? `${escapeHtml(maxR.symbol)} ${fmtPct(maxR[kpKey])}` : '—'}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">가두리·입출금 중단 여부 확인</div></div>
           <div class="surface-card rounded-xl p-3.5"><div class="text-xs text-[var(--muted-foreground)]">USD/KRW 환율</div><div class="text-lg font-bold tabular mt-1">₩${Math.round(state.fxKrw).toLocaleString('ko-KR')}</div><div class="text-xs text-[var(--muted-foreground)] mt-1">실시간 환율 기준</div></div>
         `;
         drawKimchiChart();
@@ -2823,7 +2837,9 @@
           const va = a[sortBy] ?? -Infinity, vb = b[sortBy] ?? -Infinity;
           return sortDir === 'asc' ? va - vb : vb - va;
         });
-        document.getElementById('kimchiTbody').innerHTML = sorted.length ? sorted.map((r) => `
+        document.getElementById('kimchiTbody').innerHTML = sorted.length ? sorted.map((r) => {
+          const krwVol = r.upbitVolKrw > 0 ? r.upbitVolKrw : (r.bithumbVolKrw || 0);
+          return `
           <tr class="table-row-hover cursor-pointer" data-kp-sym="${escapeHtml(r.symbol)}">
             <td class="py-2 px-3 font-semibold">${escapeHtml(r.symbol)}</td>
             <td class="py-2 px-2 text-right tabular">${fmtKrwExact(r.upbitKrw)}</td>
@@ -2831,9 +2847,10 @@
             <td class="py-2 px-2 text-right tabular text-[var(--muted-foreground)]">${fmtKrwExact(r.globalKrw)}</td>
             <td class="py-2 px-2 text-right font-semibold tabular" style="${kpCol(r.upbitKp)}">${r.upbitKp != null ? fmtPct(r.upbitKp) : '—'}</td>
             <td class="py-2 px-2 text-right tabular" style="${kpCol(r.bithumbKp)}">${r.bithumbKp != null ? fmtPct(r.bithumbKp) : '—'}</td>
-            <td class="py-2 px-3 text-right tabular text-[var(--muted-foreground)]">${r.upbitVolKrw > 0 ? Math.round(r.upbitVolKrw / 1e8).toLocaleString('ko-KR') + '억' : '—'}</td>
+            <td class="py-2 px-3 text-right tabular text-[var(--muted-foreground)]">${krwVol > 0 ? Math.round(krwVol / 1e8).toLocaleString('ko-KR') + '억' : '—'}</td>
           </tr>
-        `).join('') : `<tr><td colspan="7" class="py-8 text-center text-[var(--muted-foreground)]">김프 데이터를 불러오는 중이거나 검색 결과가 없습니다.</td></tr>`;
+        `;
+        }).join('') : `<tr><td colspan="7" class="py-8 text-center text-[var(--muted-foreground)]">김프 데이터를 불러오는 중이거나 검색 결과가 없습니다.</td></tr>`;
         document.querySelectorAll('tr[data-kp-sym]').forEach((tr) => {
           tr.onclick = () => { const c = state.coins.find((x) => x.symbol === tr.dataset.kpSym); if (c) openCoinDrawer(c.id); };
         });
