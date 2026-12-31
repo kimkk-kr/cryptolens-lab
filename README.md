@@ -1,2 +1,17 @@
-# cryptolens-lab
-CryptoLens Lab — Altcoin &amp; DeFi Research, Alt Radar, Chain Flow, Kimchi Premium &amp; X Research Hub
+# CryptoLens Lab
+
+알트코인·디파이 리서치 & 온체인 지표 웹 대시보드입니다.
+
+- **공개 웹주소 (GitHub Pages)**: https://kimkk-kr.github.io/cryptolens-lab/
+- **주요 기능**:
+  - **시장 & 스크리너**: 핵심 20개 섹터(1줄 6카드 · 강세순 정렬), 787+ 실시간 내러티브 검색, 시총 상위 250위 풀 및 시총 구간 필터
+  - **알트 레이더 (Alt Radar)**: BTC 대비 1h/24h/7d/30d 초과수익(%p) 비교 및 `BTC 상회만` 필터
+  - **체인흐름 & 디파이**: DefiLlama 상위 30개 체인 1일/7일/30일 TVL·DEX 거래량 흐름(`상승 +5%↑` 배지), 프로토콜 밸류에이션(MC/TVL, P/F)
+  - **파생 & 수급**: 무기한 선물 펀딩비(APR), 롱/숏 비율, 베이시스 이상징후 레이더
+  - **기술적 & 비교**: 최대 4종목 수익률·vs BTC 비교, MA/볼린저/RSI/MACD, 상관관계 매트릭스
+  - **김프 & 언락**: 업비트·빗썸 실시간 김치 프리미엄, 토큰 언락 캘린더, CoinGecko 실시간 FDV·유통률
+  - **X 리서치**: FxTwitter API v2 기반 아티클·스레드 리더 및 로컬 라이브러리
+  - **워치리스트 & 노트**: 로컬 저장소 기반 워치리스트, 투자 가설 메모, DD 체크리스트, JSON 백업
+
+## 삭제 방법
+더 이상 필요하지 않을 경우 GitHub 저장소 상단 **Settings → Danger Zone → Delete this repository**에서 저장소를 삭제하면 웹주소도 즉시 비활성화됩니다.
