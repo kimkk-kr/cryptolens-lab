@@ -2825,15 +2825,12 @@
                 <button type="button" data-star="${escapeHtml(c.id)}" class="star-btn text-sm leading-none" style="color:${watched ? 'var(--warning)' : 'var(--muted-foreground)'};" title="워치리스트 토글">${watched ? '★' : '☆'}</button>
               </td>
               <td class="py-2.5 px-2">
-                <div class="flex items-center gap-2">
-                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-[var(--content)] border border-[var(--border)] shrink-0">${escapeHtml(c.symbol.slice(0, 3))}</div>
-                  <div class="min-w-0">
-                    <div class="font-semibold flex items-center gap-1.5">
-                      <span>${escapeHtml(c.symbol)}</span>
-                      <span class="px-1.5 py-0.5 rounded text-xs font-normal bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)] truncate max-w-[110px]">${escapeHtml(c.sector)}</span>
-                    </div>
-                    <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[140px]">${escapeHtml(c.name)}</div>
+                <div class="min-w-0">
+                  <div class="font-semibold flex items-center gap-1.5">
+                    <span>${escapeHtml(c.symbol)}</span>
+                    <span class="px-1.5 py-0.5 rounded text-xs font-normal bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)] truncate max-w-[110px]">${escapeHtml(c.sector)}</span>
                   </div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[140px]">${escapeHtml(c.name)}</div>
                 </div>
               </td>
               <td class="py-2.5 px-2 text-right font-medium tabular">${fmtCurrency(c.price)}</td>
@@ -2977,16 +2974,13 @@
           <tr class="table-row-hover cursor-pointer" data-radar-id="${escapeHtml(c.id)}">
             <td class="py-2.5 px-3 text-[var(--muted-foreground)] tabular">${c.rankVal}</td>
             <td class="py-2.5 px-2">
-              <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-[var(--content)] border border-[var(--border)] shrink-0">${escapeHtml(c.symbol.slice(0, 3))}</div>
-                <div class="min-w-0">
-                  <div class="font-semibold flex items-center gap-1.5">
-                    <span>${escapeHtml(c.symbol)}</span>
-                    <span class="px-1.5 py-0.5 rounded text-xs font-normal bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${escapeHtml(c.sector)}</span>
-                    <a href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer" data-cg-link="1" class="text-xs font-normal text-[var(--link)] hover:underline" title="CoinGecko에서 보기">↗</a>
-                  </div>
-                  <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[160px]">${escapeHtml(c.name)}</div>
+              <div class="min-w-0">
+                <div class="font-semibold flex items-center gap-1.5">
+                  <span>${escapeHtml(c.symbol)}</span>
+                  <span class="px-1.5 py-0.5 rounded text-xs font-normal bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${escapeHtml(c.sector)}</span>
+                  <a href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer" data-cg-link="1" class="text-xs font-normal text-[var(--link)] hover:underline" title="CoinGecko에서 보기">↗</a>
                 </div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[160px]">${escapeHtml(c.name)}</div>
               </div>
             </td>
             <td class="py-2.5 px-2 text-right font-medium tabular">${fmtCurrency(c.price)}</td>
