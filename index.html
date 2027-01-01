@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CryptoLens Lab — 고 R:R 알트 · 선물 · 밈코인 리서치 허브</title>
-  <meta name="description" content="초보자도 쉽게 이해하는 고 R:R 알트코인 발굴, Hyperliquid 실시간 선물 수급, 온체인 밈코인 레이더, 알트 레이더 & 체인 흐름, 김프·언락, X 리서치 통합 웹툴" />
+  <title>CryptoLens. — 저평가 알트코인 밸류에이션 · 바닥 매집 · 선물 수급 워크벤치</title>
+  <meta name="description" content="실제 프로토콜 매출(P/F), 바닥권 매집 신호(Vol/OI), 스위트 스팟 2D 맵, 섹터 대장주 키맞추기 계산기 기반 저평가 알트코인 리서치 웹툴" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2'%3E%3Cpath d='M12 2L3 7v10l9 5 9-5V7l-9-5z'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%233b82f6'/%3E%3C/svg%3E" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -278,7 +278,7 @@
         <div class="flex items-center gap-3 min-w-0 shrink-0">
           <div class="min-w-0">
             <h1 class="text-lg sm:text-xl font-extrabold leading-none tracking-tight">CryptoLens<span class="brand-dot">.</span></h1>
-            <p class="hidden lg:block text-[11.5px] text-[var(--muted-foreground)] mt-0.5 leading-tight">고 R:R 알트 · 선물 수급 · 밈코인 리서치</p>
+            <p class="hidden lg:block text-[11.5px] text-[var(--muted-foreground)] mt-0.5 leading-tight">저평가 알트 발굴 · 실매출(P/F) · 선물 수급</p>
           </div>
         </div>
 
@@ -337,16 +337,16 @@
         </div>
       </div>
 
-      <!-- Streamlined 6-Tab Navigation -->
+      <!-- Streamlined 6-Tab Navigation (Undervalued Altcoins First) -->
       <nav aria-label="메인 탭" class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap -mb-px">
-        <button data-tab="overview" class="tab-btn active px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
-          🎯 고 R:R 알트 발굴
+        <button data-tab="valuation" class="tab-btn active px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
+          💎 저평가 알트 스캐너
+        </button>
+        <button data-tab="overview" class="tab-btn px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
+          🧭 섹터 &amp; 전체 알트
         </button>
         <button data-tab="futures" class="tab-btn px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
           ⚡ 선물 &amp; 수급
-        </button>
-        <button data-tab="memes" class="tab-btn px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
-          🐸 밈코인 레이더
         </button>
         <button data-tab="radar" class="tab-btn px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
           📡 알트 레이더 &amp; 자금흐름
@@ -378,13 +378,151 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- TAB 1: HIGH R:R ALTCOIN DISCOVERY                            -->
+    <!-- TAB 1 (DEFAULT): UNDERVALUED ALTCOIN VALUATION WORKBENCH     -->
     <!-- ============================================================ -->
-    <section id="tab-overview" class="space-y-5 fade-in">
+    <section id="tab-valuation" class="space-y-5 fade-in">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <div class="flex flex-wrap items-baseline gap-2.5">
-          <h2 class="section-title">고 R:R 알트 발굴</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">시총 상위 250종목 · 섹터 순환매 · 손익비 점수 한눈에</span>
+          <h2 class="section-title">저평가 알트 스캐너</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">실매출(P/F) · 바닥 매집(Vol/OI) · 스위트 스팟 맵 · 섹터 대장주 키맞추기</span>
+        </div>
+        <span id="valTimeHint" class="text-xs text-[var(--muted-foreground)] tabular">DefiLlama Fees + CoinGecko + Hyperliquid 실시간</span>
+      </div>
+
+      <!-- Beginner Guide Banner -->
+      <div class="beginner-guide guide-box rounded-xl p-4 text-xs leading-relaxed space-y-2">
+        <div class="font-bold text-[var(--foreground)]">📖 초보 가이드 — "진짜 저평가 알트코인"은 잡코인과 뭐가 다른가요?</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[var(--muted-foreground)]">
+          <div><strong class="text-[var(--foreground)]">1. P/F 배수 (진짜 돈 버는 싼 알트)</strong>: 시가총액을 <strong>연환산 프로토콜 수수료(매출)</strong>로 나눈 값이에요. <strong>P/F 25배 이하</strong>면 실제로 돈을 잘 버는데 시총은 싸게 거래되는 알짜 후보예요.</div>
+          <div><strong class="text-[var(--foreground)]">2. 바닥권 매집 신호 (ATH + Vol/OI)</strong>: 고점 대비 <strong>-55% 이상</strong> 빠졌는데 시총 대비 거래량(`Vol/MC`)이나 선물 미결제약정(`OI/MC`)이 올라오면 조용히 자금이 유입되는 자리예요.</div>
+          <div><strong class="text-[var(--foreground)]">3. 희석률(FDV/MC) &amp; 키맞추기</strong>: 아무리 싸 보여도 FDV/MC가 <strong>2.5배↑</strong>면 언락 매물이 많아요. 우측 <strong>키맞추기 계산기</strong>에서 희석 반영 실질 배수를 꼭 확인하세요.</div>
+        </div>
+      </div>
+
+      <!-- Valuation KPIs -->
+      <div id="valKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- 2-Column Hero: 2D Sweet Spot Map (7 cols) + Sector Catch-up Calculator (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Interactive 2D Sweet Spot Map -->
+        <div class="lg:col-span-7 surface-card rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold tracking-tight">🗺️ 저평가 "스위트 스팟" 2D 맵</h3>
+              <p id="sweetSpotSubtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">초록 음영 구역(저희석 + 낙폭 과대)에 있는 점을 클릭하면 상세 진단이 열립니다.</p>
+            </div>
+            <div class="flex items-center gap-0.5 bg-[var(--content)] rounded-lg p-0.5 border border-[var(--border)]">
+              <button data-map-mode="dilution" class="map-mode-btn chip-active px-2.5 py-1 rounded text-xs">희석 vs 낙폭</button>
+              <button data-map-mode="fees" class="map-mode-btn px-2.5 py-1 rounded text-xs text-[var(--muted-foreground)]">P/F vs 매출성장</button>
+            </div>
+          </div>
+          <div class="relative w-full h-[310px]">
+            <canvas id="sweetSpotCanvas" class="w-full h-full block cursor-pointer"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-dashed border-[var(--card-border)]">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:var(--success);"></span>7d BTC 상회</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:var(--warning);"></span>보합권</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:var(--error);"></span>7d BTC 하회</span>
+            </div>
+            <span>점 크기 = 시가총액 · 클릭 시 상세 드로어</span>
+          </div>
+        </div>
+
+        <!-- Sector Leader Catch-Up Calculator -->
+        <div id="catchupCard" class="lg:col-span-5 surface-card rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold tracking-tight">🎯 섹터 대장주 대비 "키맞추기" 계산기</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">관심 알트가 동종 대장주 시총의 일정 비율을 따라갈 때 상승 배수(희석 반영)를 계산합니다.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)] font-medium">분석할 알트코인</span>
+              <select id="catchupTargetSelect" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold"></select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)] font-medium">비교 대장주 (벤치마크)</span>
+              <select id="catchupBenchSelect" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold"></select>
+            </label>
+          </div>
+          <div id="catchupOutput" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Undervalued & Accumulation Altcoin Scanner Table -->
+      <div class="surface-card rounded-xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-[var(--card-border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold tracking-tight">💎 진짜 돈 버는 저평가 · 바닥 매집 알트 스캐너 <span id="valCount" class="text-xs font-normal text-[var(--muted-foreground)] tabular ml-1">(0종목)</span></h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">DefiLlama 실시간 프로토콜 수수료(Fees) · TVL · CoinGecko FDV/ATH · Hyperliquid 선물 OI를 결합해 자동 채점합니다.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="valMcapFilter" class="px-2.5 py-1.5 rounded-lg text-xs font-medium">
+                <option value="ALL">전체 시총</option>
+                <option value="large">대형 ($5B↑)</option>
+                <option value="mid">중형 ($500M~$5B)</option>
+                <option value="small">중소형 ($500M↓)</option>
+              </select>
+              <select id="valSectorFilter" class="px-2.5 py-1.5 rounded-lg text-xs font-medium">
+                <option value="ALL">모든 섹터</option>
+              </select>
+              <input id="valSearch" type="text" placeholder="티커·이름 검색..." class="px-2.5 py-1.5 rounded-lg text-xs w-36" />
+            </div>
+          </div>
+
+          <!-- Strategy Preset Chips -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-val-preset="all" class="val-preset-btn chip-active px-2.5 py-1 rounded-full border text-xs font-medium">전체</button>
+            <button data-val-preset="lowpf" class="val-preset-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">💰 초저평가 매출주 (P/F &lt; 30x)</button>
+            <button data-val-preset="accum" class="val-preset-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">🕵️ 바닥권 매집 (ATH -55%↓ &amp; 수급↑)</button>
+            <button data-val-preset="feegrowth" class="val-preset-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">📈 수수료 급성장 (7d +10%↑)</button>
+            <button data-val-preset="lowmctvl" class="val-preset-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">⚖️ 자산 저평가 (MC/TVL &lt; 1.2x)</button>
+            <button data-val-preset="lowfdv" class="val-preset-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">🛡️ 저희석 알짜 (FDV/MC &lt; 1.6x)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left min-w-[1120px]">
+            <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+              <tr>
+                <th class="px-3 w-8 text-center">★</th>
+                <th class="sort-th px-2" data-val-sort="symbol">자산</th>
+                <th class="sort-th px-2 text-right" data-val-sort="price">가격 / 7d</th>
+                <th class="sort-th px-2 text-right" data-val-sort="athDrop" title="역사적 고점 대비 현재 낙폭">ATH 대비 <span class="help-tip">?</span></th>
+                <th class="sort-th px-2 text-right" data-val-sort="marketCap">시가총액</th>
+                <th class="sort-th px-2 text-right" data-val-sort="fdvMc" title="완전희석가치 ÷ 시총. 1.0배에 가까울수록 언락 부담 적음">FDV/MC <span class="help-tip">?</span></th>
+                <th class="sort-th px-2 text-right" data-val-sort="annFees" title="DefiLlama 최근 30일 프로토콜 수수료 × 12 (연환산)">연환산 수수료 <span class="help-tip">?</span></th>
+                <th class="sort-th px-2 text-right" data-val-sort="pfRatio" title="시가총액 ÷ 연환산 수수료. 낮을수록 매출 대비 저평가">P/F 배수 <span class="help-tip">?</span></th>
+                <th class="sort-th px-2 text-right" data-val-sort="mcTvl" title="시가총액 ÷ 예치자산(TVL). 1.0 미만이면 자산 대비 저평가">MC/TVL <span class="help-tip">?</span></th>
+                <th class="sort-th px-2 text-right" data-val-sort="accumScore" title="ATH 낙폭 + Vol/MC + Hyperliquid OI/MC 종합 매집 신호">매집 신호 <span class="help-tip">?</span></th>
+                <th class="sort-th px-2 text-right" data-val-sort="valScore" title="P/F + 수수료 성장 + ATH 낙폭 + 저희석 + 바닥 매집 종합(0~100)">저평가 점수 <span class="help-tip">?</span></th>
+                <th class="px-3 text-right">비교</th>
+              </tr>
+            </thead>
+            <tbody id="valTbody"></tbody>
+          </table>
+        </div>
+        <div id="valFooter" class="p-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="valShowingText"></span>
+          <button id="valLoadMoreBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium hover:bg-[var(--content)]">더 보기 (+50종목)</button>
+        </div>
+        <div class="px-4 sm:px-5 pb-4">
+          <div class="editorial-foot">
+            💡 <strong>계산 기준</strong>: 연환산 수수료 = DefiLlama 최근 30일 프로토콜 수수료 × 12 · <strong>P/F 배수</strong> = 시가총액 ÷ 연환산 수수료 (15배 이하 초저평가, 30배 이하 저평가) · <strong>바닥 매집</strong> = 고점 대비 -55%↓ 구간에서 거래량(`Vol/MC ≥ 12%`) 또는 Hyperliquid 선물 미결제약정(`OI/MC ≥ 8%`)이 활발한 종목을 우선 포착해요.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: NARRATIVES & FULL ALTCOIN SCREENER                    -->
+    <!-- ============================================================ -->
+    <section id="tab-overview" class="hidden space-y-5 fade-in">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <h2 class="section-title">섹터 순환매 &amp; 전체 알트</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">핵심 20개 내러티브 · 787+ 전체 섹터 검색 · 시총 상위 250종목</span>
         </div>
         <span id="overviewTimeHint" class="text-xs text-[var(--muted-foreground)] tabular">실시간 기준</span>
       </div>
@@ -679,95 +817,6 @@
         </div>
         <div class="relative w-full h-[210px]">
           <canvas id="lsRatioCanvas" class="w-full h-full block"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- TAB 3: MEMECOIN TRADING RADAR (ON-CHAIN + PERP)              -->
-    <!-- ============================================================ -->
-    <section id="tab-memes" class="hidden space-y-4 fade-in">
-      <!-- Beginner Guide Banner -->
-      <div class="beginner-guide guide-box rounded-xl p-3.5 text-xs leading-relaxed space-y-1.5">
-        <div class="font-semibold text-[var(--foreground)]">📖 초보 가이드 — 밈코인 매매 전 반드시 확인할 3가지 안전장치</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[var(--muted-foreground)]">
-          <div><strong class="text-[var(--foreground)]">1. 유동성(Liquidity) 최소 $50K 이상</strong>: 유동성이 너무 얇으면 소액만 팔아도 가격이 30~50% 급락하거나 러그풀(먹튀) 위험이 매우 큽니다.</div>
-          <div><strong class="text-[var(--foreground)]">2. 매수 우세율 (Buys %)</strong>: 24시간 체결 중 매수 건수 비중이 <strong>55% 이상</strong>이면 매수세가 살아있는 구간, 45% 이하로 떨어지면 세력 이탈·물량 넘기기 구간일 수 있습니다.</div>
-          <div><strong class="text-[var(--foreground)]">3. 선물 상장 밈 vs 온체인 초신규</strong>: 초보자라면 아래 <strong>선물 상장 대형 밈코인</strong>(PEPE·DOGE·PUMP·PENGU·WIF 등)부터 익히고, 온체인 신생 밈은 아주 적은 금액으로만 접근하세요.</div>
-        </div>
-      </div>
-
-      <!-- On-Chain Trending Memecoins (GeckoTerminal Live API) -->
-      <div class="surface-card rounded-xl overflow-hidden">
-        <div class="p-3.5 border-b border-[var(--card-border)] space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-semibold">온체인 실시간 트렌딩 밈코인 풀 <span id="memeChainStatus" class="ml-1 text-xs font-normal text-[var(--muted-foreground)]"></span></h2>
-              <p class="text-xs text-[var(--muted-foreground)]">GeckoTerminal 실시간 DEX 체결·유동성·매수세 데이터 · 클릭 시 DexScreener 차트 바로 열기</p>
-            </div>
-            <!-- Chain Switch -->
-            <div class="flex items-center gap-0.5 bg-[var(--content)] rounded-lg p-0.5 border border-[var(--border)]">
-              <button data-meme-net="solana" class="meme-net-btn chip-active px-2.5 py-1 rounded text-xs font-medium">Solana</button>
-              <button data-meme-net="base" class="meme-net-btn px-2.5 py-1 rounded text-xs text-[var(--muted-foreground)]">Base</button>
-              <button data-meme-net="bsc" class="meme-net-btn px-2.5 py-1 rounded text-xs text-[var(--muted-foreground)]">BSC</button>
-              <button data-meme-net="eth" class="meme-net-btn px-2.5 py-1 rounded text-xs text-[var(--muted-foreground)]">Ethereum</button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-meme-filter="all" class="meme-filter-btn chip-active px-2.5 py-1 rounded-full border text-xs font-medium">전체 트렌딩</button>
-            <button data-meme-filter="safe" class="meme-filter-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">🛡️ 유동성 안전 ($50K↑)</button>
-            <button data-meme-filter="buy" class="meme-filter-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">🟢 매수 우세 (55%↑)</button>
-            <button data-meme-filter="pump1h" class="meme-filter-btn chip-idle px-2.5 py-1 rounded-full border text-xs font-medium">🚀 1h 급등 (+5%↑)</button>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[960px]">
-            <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
-              <tr>
-                <th class="py-2.5 px-3">풀 / 토큰</th>
-                <th class="py-2.5 px-2 text-right">가격</th>
-                <th class="py-2.5 px-2 text-right">5m</th>
-                <th class="py-2.5 px-2 text-right">1h</th>
-                <th class="py-2.5 px-2 text-right">24h</th>
-                <th class="py-2.5 px-2 text-right">24h 거래량</th>
-                <th class="py-2.5 px-2 text-right" title="DEX 풀에 예치된 유동성. 높을수록 슬리피지·러그풀 위험 낮음">유동성(Liq) <span class="help-tip">?</span></th>
-                <th class="py-2.5 px-2 text-right">FDV</th>
-                <th class="py-2.5 px-2 w-36" title="24h 전체 거래 중 매수(Buy) 건수 비중">매수 우세율 <span class="help-tip">?</span></th>
-                <th class="py-2.5 px-2 text-center">위험도</th>
-                <th class="py-2.5 px-3 text-right">차트</th>
-              </tr>
-            </thead>
-            <tbody id="memeOnchainTbody" class="divide-y divide-[var(--card-border)]"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Perp-Listed Memecoins Quick Board (Hyperliquid Live) -->
-      <div class="surface-card rounded-xl overflow-hidden">
-        <div class="p-3.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold">선물 상장 주요 밈코인 수급 보드 (Hyperliquid 실시간)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">거래소 선물이 상장된 대형·중형 밈코인의 24h 변동률, 펀딩비(APR), OI, 선물 거래대금 비교</p>
-          </div>
-          <span id="memePerpCount" class="text-xs text-[var(--muted-foreground)] tabular">0종목</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[720px]">
-            <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
-              <tr>
-                <th class="py-2.5 px-3">밈코인</th>
-                <th class="py-2.5 px-2 text-right">현재가</th>
-                <th class="py-2.5 px-2 text-right">24h</th>
-                <th class="py-2.5 px-2 text-right">펀딩비 APR</th>
-                <th class="py-2.5 px-2 text-right">미결제약정 (OI)</th>
-                <th class="py-2.5 px-2 text-right">24h 선물거래대금</th>
-                <th class="py-2.5 px-3 text-right">수급 진단</th>
-              </tr>
-            </thead>
-            <tbody id="memePerpTbody" class="divide-y divide-[var(--card-border)]"></tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -1453,7 +1502,7 @@
       const saved = loadUserState();
 
       const state = {
-        activeTab: 'overview',
+        activeTab: 'valuation',
         toolSub: 'kimchi',
         resSub: 'xfeed',
         showGuides: (saved && typeof saved.showGuides === 'boolean') ? saved.showGuides : true,
@@ -1462,8 +1511,8 @@
         lastUpdated: null,
         sources: {
           coingecko: { label: 'CoinGecko (시세/ATH/FDV)', status: 'loading', detail: '대기 중' },
-          hyperliquid: { label: 'Hyperliquid (235 선물/펀딩/OI)', status: 'loading', detail: '대기 중' },
-          geckoterminal: { label: 'GeckoTerminal (온체인 밈코인)', status: 'loading', detail: '대기 중' },
+          fees: { label: 'DefiLlama Fees (실매출/P·F)', status: 'loading', detail: '대기 중' },
+          hyperliquid: { label: 'Hyperliquid (선물/펀딩/OI)', status: 'loading', detail: '대기 중' },
           llama: { label: 'DefiLlama (체인흐름/TVL)', status: 'loading', detail: '대기 중' },
           kimchi: { label: 'Upbit · Bithumb (김프)', status: 'loading', detail: '대기 중' },
           fng: { label: 'Alternative.me (공포·탐욕)', status: 'loading', detail: '대기 중' }
@@ -1478,15 +1527,29 @@
         narrativeExpanded: false,
         activeCategory: null,
         llamaTvlBySym: new Map(),
+        llamaFeesBySym: new Map(),
+        llamaFeesByGid: new Map(),
 
-        // Screener
+        // Undervalued Altcoin Workbench (Tab 1)
+        valuation: {
+          mapMode: 'dilution',
+          preset: 'all',
+          search: '',
+          mcapTier: 'ALL',
+          sector: 'ALL',
+          limit: 60,
+          sortBy: 'valScore',
+          sortDir: 'desc',
+          targetId: '',
+          benchId: '',
+          mapPoints: []
+        },
+        // Screener (Tab 2)
         screener: { search: '', sector: 'ALL', preset: 'all', mcapTier: 'ALL', limit: 60, sortBy: 'rrScore', sortDir: 'desc' },
         // Futures (Hyperliquid primary)
         futures: { list: [], group: 'all', search: '', sortBy: 'oiUsd', sortDir: 'desc', fundingSort: 'extreme', lsSymbol: 'BTCUSDT' },
         derivRatioCache: {},
         calc: { side: 'long' },
-        // Memecoins (GeckoTerminal)
-        memes: { net: 'solana', filter: 'all', cache: {}, loading: false },
         // Alt Radar & Chain Flow
         radar: { period: '24h', search: '', onlyBeatBtc: false, mcapTier: 'ALL', sortBy: 'excess', sortDir: 'desc' },
         chainFlow: { period: '1d', sortBy: 'tvl', onlyRising: false, list: [], tvlHydrated: false, loadingTvl: false },
@@ -1924,51 +1987,157 @@
         }
       }
 
-      async function fetchGeckoTerminalMemes(net = state.memes.net) {
-        if (state.memes.cache[net]) return state.memes.cache[net];
-        state.memes.loading = true;
-        if (state.activeTab === 'memes') renderMemesTab();
-        try {
-          const data = await fetchJson(`https://api.geckoterminal.com/api/v2/networks/${encodeURIComponent(net)}/trending_pools?page=1`, 8000);
-          const pools = (data?.data || []).map((p) => {
-            const a = p.attributes || {};
-            const tx24 = a.transactions?.h24 || {};
-            const buys = Number(tx24.buys) || 0;
-            const sells = Number(tx24.sells) || 0;
-            const totalTx = buys + sells;
-            const buyPct = totalTx > 0 ? (buys / totalTx) * 100 : 50;
-            const liq = Number(a.reserve_in_usd) || 0;
-            const vol24 = Number(a.volume_usd?.h24) || 0;
-            const ageH = a.pool_created_at ? (Date.now() - new Date(a.pool_created_at).getTime()) / 3600000 : 999;
-            return {
-              net,
-              name: a.name || 'Unknown',
-              address: a.address || '',
-              price: Number(a.base_token_price_usd) || 0,
-              m5: Number(a.price_change_percentage?.m5) || 0,
-              h1: Number(a.price_change_percentage?.h1) || 0,
-              h24: Number(a.price_change_percentage?.h24) || 0,
-              vol24,
-              liq,
-              fdv: Number(a.fdv_usd || a.market_cap_usd) || null,
-              buys,
-              sells,
-              buyPct,
-              ageH,
-              createdAt: a.pool_created_at || ''
-            };
+      const CHAIN_FEE_MAP = {
+        ethereum: ['ETH', 'ethereum'], solana: ['SOL', 'solana'], tron: ['TRX', 'tron'],
+        bitcoin: ['BTC', 'bitcoin'], bsc: ['BNB', 'binancecoin'], 'bnb chain': ['BNB', 'binancecoin'],
+        arbitrum: ['ARB', 'arbitrum'], optimism: ['OP', 'optimism'], sui: ['SUI', 'sui'],
+        avalanche: ['AVAX', 'avalanche-2'], polygon: ['POL', 'polygon-ecosystem-token'],
+        ton: ['TON', 'the-open-network'], near: ['NEAR', 'near'], aptos: ['APT', 'aptos'],
+        sei: ['SEI', 'sei-network'], hyperliquid: ['HYPE', 'hyperliquid'], 'hyperliquid l1': ['HYPE', 'hyperliquid'],
+        injective: ['INJ', 'injective-protocol'], celestia: ['TIA', 'celestia'],
+        mantle: ['MNT', 'mantle'], sonic: ['S', 'sonic-3'], berachain: ['BERA', 'berachain-bera'],
+        'pump.fun': ['PUMP', 'pump-fun'], pumpswap: ['PUMP', 'pump-fun']
+      };
+
+      function buildFeesMaps(protos, feeProtocols) {
+        const idMeta = new Map(), parentMeta = new Map(), slugMeta = new Map();
+        if (Array.isArray(protos)) {
+          protos.forEach((p) => {
+            const sym = String(p.symbol || '').toUpperCase();
+            const gid = String(p.gecko_id || '').toLowerCase();
+            if ((!sym || sym === '-') && !gid) return;
+            const meta = { sym: sym === '-' ? '' : sym, gid, tvl: Number(p.tvl) || 0 };
+            if (p.id) idMeta.set(String(p.id), meta);
+            if (p.slug) slugMeta.set(String(p.slug).toLowerCase(), meta);
+            if (p.parentProtocol) {
+              const pp = String(p.parentProtocol);
+              const prev = parentMeta.get(pp);
+              if (!prev || meta.tvl > prev.tvl) parentMeta.set(pp, meta);
+            }
           });
-          state.memes.cache[net] = pools;
-          state.sources.geckoterminal = { label: 'GeckoTerminal (온체인 밈)', status: 'live', detail: `${net.toUpperCase()} ${pools.length}풀` };
-          return pools;
-        } catch (err) {
-          state.sources.geckoterminal = { label: 'GeckoTerminal (온체인 밈)', status: 'fallback', detail: '호출 제한' };
-          return [];
-        } finally {
-          state.memes.loading = false;
-          updateStatusUI();
-          if (state.activeTab === 'memes') renderMemesTab();
         }
+        const bySym = new Map(), byGid = new Map();
+        if (Array.isArray(feeProtocols)) {
+          feeProtocols.forEach((f) => {
+            const t30 = Number(f.total30d) || 0, t7 = Number(f.total7d) || 0, t24 = Number(f.total24h) || 0;
+            if (t30 <= 0 && t7 <= 0 && t24 <= 0) return;
+            const did = String(f.defillamaId || f.id || '');
+            const pp = String(f.parentProtocol || '');
+            const slug = String(f.slug || '').toLowerCase();
+            const nm = String(f.name || '').toLowerCase();
+            const meta = idMeta.get(did) || parentMeta.get(pp) || slugMeta.get(slug);
+            let sym = meta?.sym || '', gid = meta?.gid || '';
+            if (!sym && CHAIN_FEE_MAP[nm]) [sym, gid] = CHAIN_FEE_MAP[nm];
+            if (!sym && CHAIN_FEE_MAP[slug]) [sym, gid] = CHAIN_FEE_MAP[slug];
+            if (!sym && !gid) return;
+            const addTo = (map, key) => {
+              if (!key) return;
+              const cur = map.get(key) || { f24: 0, f7: 0, f30: 0, f7p: 0, f30p: 0 };
+              cur.f24 += t24; cur.f7 += t7; cur.f30 += t30;
+              cur.f7p += Number(f.total14dto7d) || 0;
+              cur.f30p += Number(f.total60dto30d) || 0;
+              map.set(key, cur);
+            };
+            addTo(bySym, sym);
+            addTo(byGid, gid);
+          });
+        }
+        state.llamaFeesBySym = bySym;
+        state.llamaFeesByGid = byGid;
+      }
+
+      function pickSectorLeader(coin) {
+        if (!coin || !state.coins.length) return state.coins[0] || null;
+        const same = state.coins.filter((c) => c.id !== coin.id && c.sector === coin.sector && c.marketCap > coin.marketCap);
+        if (same.length) return same.sort((a, b) => b.marketCap - a.marketCap)[0];
+        const fallbackSym = {
+          L1: 'ETH', L2: 'ARB', DEX: 'HYPE', Lending: 'AAVE', Yield: 'AAVE',
+          'Liquid Staking': 'LDO', AI: 'TAO', RWA: 'ONDO', Meme: 'DOGE', Infra: 'LINK'
+        }[coin.sector];
+        const bySym = fallbackSym ? state.coins.find((c) => c.symbol === fallbackSym && c.id !== coin.id) : null;
+        if (bySym) return bySym;
+        return state.coins.find((c) => c.symbol === 'ETH' && c.id !== coin.id) || state.coins[0];
+      }
+
+      function enrichCoinsValuation() {
+        const hlOiMap = new Map();
+        state.futures.list.forEach((f) => {
+          const sym = f.cleanSym || f.symbol.replace(/^k/, '');
+          if (f.oiUsd > 0) hlOiMap.set(sym, Math.max(hlOiMap.get(sym) || 0, f.oiUsd));
+        });
+
+        state.coins.forEach((c) => {
+          const fee = state.llamaFeesByGid.get((c.id || '').toLowerCase()) || state.llamaFeesBySym.get(c.symbol);
+          const annFees = fee ? (fee.f30 > 0 ? fee.f30 * 12 : (fee.f7 > 0 ? fee.f7 * 52 : fee.f24 * 365)) : null;
+          const fees7dChg = (fee && fee.f7p > 5000) ? ((fee.f7 - fee.f7p) / fee.f7p) * 100 : null;
+          const pfRatio = (annFees && annFees >= 100000 && c.marketCap > 0) ? (c.marketCap / annFees) : null;
+          const tvl = c.tvl || state.llamaTvlBySym.get(c.symbol) || null;
+          const mcTvl = (tvl && tvl > 0 && c.marketCap > 0) ? (c.marketCap / tvl) : null;
+          const hlOiUsd = hlOiMap.get(c.symbol) || 0;
+          const oiMc = (hlOiUsd > 0 && c.marketCap > 0) ? (hlOiUsd / c.marketCap) * 100 : 0;
+
+          let accumScore = 0;
+          const isDeep = c.athDrop != null && c.athDrop <= -55;
+          if (isDeep) accumScore += 30;
+          else if (c.athDrop != null && c.athDrop <= -35) accumScore += 15;
+          if (c.volMc >= 15) accumScore += 30;
+          else if (c.volMc >= 8) accumScore += 16;
+          if (oiMc >= 10) accumScore += 25;
+          else if (oiMc >= 4) accumScore += 14;
+          if (c.rsBtc > 2) accumScore += 15;
+          else if (c.rsBtc > 0) accumScore += 8;
+
+          let accumLabel = '보통', accumColor = 'var(--muted-foreground)';
+          if (isDeep && (c.volMc >= 12 || oiMc >= 6)) { accumLabel = '🕵️ 바닥 매집'; accumColor = 'var(--success)'; }
+          else if (oiMc >= 10) { accumLabel = '⚡ OI 폭발'; accumColor = 'var(--warning)'; }
+          else if (c.volMc >= 15) { accumLabel = '🔥 거래 활발'; accumColor = 'var(--warning)'; }
+          else if (isDeep && c.rsBtc > 3) { accumLabel = '🌱 바닥 반등'; accumColor = 'var(--success)'; }
+
+          let vs = 32;
+          const reasons = [];
+          if (pfRatio != null) {
+            if (pfRatio <= 15) { vs += 28; reasons.push(`초저평가 P/F ${pfRatio.toFixed(1)}x`); }
+            else if (pfRatio <= 35) { vs += 20; reasons.push(`저평가 P/F ${pfRatio.toFixed(1)}x`); }
+            else if (pfRatio <= 80) { vs += 10; reasons.push(`실매출 P/F ${pfRatio.toFixed(0)}x`); }
+            else { vs += 4; }
+          }
+          if (fees7dChg != null) {
+            if (fees7dChg >= 10) { vs += 10; reasons.push(`수수료 7d +${fees7dChg.toFixed(0)}%`); }
+            else if (fees7dChg > 0) { vs += 4; }
+            else if (fees7dChg <= -25) { vs -= 4; }
+          }
+          if (c.athDrop != null) {
+            if (c.athDrop <= -65) { vs += 16; reasons.push(`고점 대비 ${c.athDrop.toFixed(0)}%`); }
+            else if (c.athDrop <= -45) { vs += 10; reasons.push(`ATH ${c.athDrop.toFixed(0)}%`); }
+            else if (c.athDrop > -15) { vs -= 6; }
+          }
+          if (c.fdvMc != null) {
+            if (c.fdvMc <= 1.35) { vs += 15; reasons.push(`저희석 ${c.fdvMc.toFixed(2)}x`); }
+            else if (c.fdvMc <= 1.8) { vs += 9; }
+            else if (c.fdvMc >= 3.0) { vs -= 12; }
+          }
+          if (mcTvl != null) {
+            if (mcTvl < 1.0) { vs += 10; reasons.push(`MC/TVL ${mcTvl.toFixed(2)}x`); }
+            else if (mcTvl < 2.0) { vs += 5; }
+          }
+          if (isDeep && (c.volMc >= 12 || oiMc >= 6)) { vs += 12; reasons.push('바닥권 수급 유입'); }
+          else if (c.volMc >= 12) { vs += 6; }
+          if (c.rsBtc > 0) vs += 6;
+          if (c.rsi >= 72) vs -= 8;
+
+          c.tvl = tvl;
+          c.mcTvl = mcTvl;
+          c.annFees = annFees;
+          c.fees7dChg = fees7dChg;
+          c.pfRatio = pfRatio;
+          c.hlOiUsd = hlOiUsd;
+          c.oiMc = oiMc;
+          c.accumScore = accumScore;
+          c.accumLabel = accumLabel;
+          c.accumColor = accumColor;
+          c.valScore = Math.max(10, Math.min(99, Math.round(vs)));
+          c.valReasons = reasons.slice(0, 4);
+        });
       }
 
       async function fetchKimchiData() {
@@ -2153,7 +2322,7 @@
 
         const [
           cgGlobalR, cgMarketsR, cgCatsR, fngR,
-          llamaProtoR, llamaChainsR, llamaDexR, fxR
+          llamaProtoR, llamaChainsR, llamaDexR, llamaFeesR, fxR
         ] = await Promise.allSettled([
           fetchJson('https://api.coingecko.com/api/v3/global'),
           fetchJson('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1&sparkline=true&price_change_percentage=1h,24h,7d,30d', 9500),
@@ -2162,6 +2331,7 @@
           fetchJson('https://api.llama.fi/protocols', 9000),
           fetchJson('https://api.llama.fi/v2/chains'),
           fetchJson('https://api.llama.fi/overview/dexs?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true&dataType=dailyVolume', 9000),
+          fetchJson('https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true', 10000),
           fetchJson('https://open.er-api.com/v6/latest/USD', 4000),
           fetchHyperliquidPerps()
         ]);
@@ -2186,17 +2356,24 @@
           }));
         }
 
-        // DefiLlama TVL enrichment map (350 protocols)
+        // DefiLlama TVL + Fees enrichment maps
         let llamaOk = false;
-        if (llamaProtoR.status === 'fulfilled' && Array.isArray(llamaProtoR.value)) {
+        const llamaProtos = (llamaProtoR.status === 'fulfilled' && Array.isArray(llamaProtoR.value)) ? llamaProtoR.value : [];
+        if (llamaProtos.length) {
           const skip = new Set(['CEX', 'Chain', 'Bridge', 'Canonical Bridge']);
           const tvlMap = new Map();
-          llamaProtoR.value.filter((p) => p.tvl > 5e6 && !skip.has(p.category)).sort((a, b) => b.tvl - a.tvl).slice(0, 350).forEach((p) => {
+          llamaProtos.filter((p) => p.tvl > 5e6 && !skip.has(p.category)).sort((a, b) => b.tvl - a.tvl).slice(0, 400).forEach((p) => {
             const sym = (p.symbol || '').toUpperCase();
             if (sym && sym !== '-' && p.tvl > (tvlMap.get(sym) || 0)) tvlMap.set(sym, p.tvl);
           });
           state.llamaTvlBySym = tvlMap;
           llamaOk = true;
+        }
+        if (llamaFeesR.status === 'fulfilled' && Array.isArray(llamaFeesR.value?.protocols)) {
+          buildFeesMaps(llamaProtos, llamaFeesR.value.protocols);
+          state.sources.fees = { label: 'DefiLlama Fees (실매출/P·F)', status: 'live', detail: `${state.llamaFeesBySym.size}토큰 실시간` };
+        } else {
+          state.sources.fees = { label: 'DefiLlama Fees (실매출/P·F)', status: 'fallback', detail: '일시 제한' };
         }
 
         // CoinGecko Top 250
@@ -2223,6 +2400,8 @@
           }
           state.sources.coingecko = { label: 'CoinGecko (시세/ATH/FDV)', status: 'fallback', detail: state.futures.list.length ? 'HL 시세 동기화' : '샘플 대체' };
         }
+
+        enrichCoinsValuation();
 
         // Fear & Greed
         if (fngR.status === 'fulfilled' && Array.isArray(fngR.value?.data) && fngR.value.data.length) {
@@ -2277,7 +2456,7 @@
           ? { label: 'DefiLlama (체인흐름/TVL)', status: 'live', detail: `${state.chainFlow.list.length}체인 실시간` }
           : { label: 'DefiLlama (체인흐름/TVL)', status: 'fallback', detail: '샘플 대체' };
 
-        await Promise.allSettled([fetchKimchiData(), fetchGeckoTerminalMemes('solana'), fetchStablecoinFlows(), fetchDerivExchanges()]);
+        await Promise.allSettled([fetchKimchiData(), fetchStablecoinFlows(), fetchDerivExchanges()]);
 
         state.lastUpdated = new Date();
         refreshIcon.classList.remove('animate-spin');
@@ -2386,15 +2565,34 @@
 
       function populateSelectOptions() {
         const sectors = [...new Set(state.coins.map((c) => c.sector))].sort();
-        const secSel = document.getElementById('screenerSectorSelect');
-        if (secSel) {
-          const prev = secSel.value || 'ALL';
-          secSel.innerHTML = `<option value="ALL">모든 섹터</option>` + sectors.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-          secSel.value = sectors.includes(prev) ? prev : 'ALL';
-        }
+        ['screenerSectorSelect', 'valSectorFilter'].forEach((id) => {
+          const secSel = document.getElementById(id);
+          if (secSel) {
+            const prev = secSel.value || 'ALL';
+            secSel.innerHTML = `<option value="ALL">모든 섹터</option>` + sectors.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            secSel.value = sectors.includes(prev) ? prev : 'ALL';
+          }
+        });
         const compSel = document.getElementById('compareAddSelect');
         if (compSel) {
           compSel.innerHTML = `<option value="">+ 자산 추가...</option>` + state.coins.slice(0, 120).map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.symbol)} — ${escapeHtml(c.name)}</option>`).join('');
+        }
+        const alts = state.coins.filter((c) => c.symbol !== 'BTC' && c.marketCap > 0);
+        const tSel = document.getElementById('catchupTargetSelect');
+        const bSel = document.getElementById('catchupBenchSelect');
+        if (tSel && bSel && alts.length) {
+          const opts = alts.slice(0, 150).map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.symbol)} · ${escapeHtml(c.name)} (${fmtCurrency(c.marketCap, { compact: true })})</option>`).join('');
+          tSel.innerHTML = opts;
+          bSel.innerHTML = state.coins.slice(0, 80).map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.symbol)} · ${escapeHtml(c.name)} (${fmtCurrency(c.marketCap, { compact: true })})</option>`).join('');
+          if (!state.valuation.targetId || !alts.some((c) => c.id === state.valuation.targetId)) {
+            const pick = alts.find((c) => ['PENDLE', 'AAVE', 'JUP', 'AERO', 'ENA', 'SUI'].includes(c.symbol)) || alts[Math.min(5, alts.length - 1)];
+            state.valuation.targetId = pick.id;
+          }
+          tSel.value = state.valuation.targetId;
+          if (!state.valuation.benchId || !state.coins.some((c) => c.id === state.valuation.benchId)) {
+            state.valuation.benchId = pickSectorLeader(findCoinById(state.valuation.targetId))?.id || state.coins[0]?.id || '';
+          }
+          bSel.value = state.valuation.benchId;
         }
       }
 
@@ -2406,8 +2604,9 @@
       function switchTab(tab) {
         state.activeTab = tab;
         document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-        ['overview', 'futures', 'memes', 'radar', 'tools', 'research'].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        ['valuation', 'overview', 'futures', 'radar', 'tools', 'research'].forEach((t) => {
+          const el = document.getElementById(`tab-${t}`);
+          if (el) el.classList.toggle('hidden', t !== tab);
         });
         renderAllVisible();
       }
@@ -2457,17 +2656,20 @@
           </button>
         `;
         el.querySelectorAll('[data-strip-tab]').forEach((b) => { b.onclick = () => switchTab(b.dataset.stripTab); });
+        const tStr = state.lastUpdated ? `${state.lastUpdated.toLocaleTimeString('ko-KR', { hour12: false, hour: '2-digit', minute: '2-digit' })} 기준` : '실시간 기준';
         const th = document.getElementById('overviewTimeHint');
-        if (th && state.lastUpdated) th.textContent = `${state.lastUpdated.toLocaleTimeString('ko-KR', { hour12: false, hour: '2-digit', minute: '2-digit' })} 기준`;
+        if (th) th.textContent = tStr;
+        const vh = document.getElementById('valTimeHint');
+        if (vh && state.lastUpdated) vh.textContent = `DefiLlama Fees + CoinGecko + Hyperliquid · ${tStr}`;
       }
 
       function renderAllVisible() {
         syncGuideVisibility();
         updateWatchlistBadge();
         renderMacroStrip();
-        if (state.activeTab === 'overview') renderOverview();
+        if (state.activeTab === 'valuation') renderValuationTab();
+        else if (state.activeTab === 'overview') renderOverview();
         else if (state.activeTab === 'futures') renderFuturesTab();
-        else if (state.activeTab === 'memes') renderMemesTab();
         else if (state.activeTab === 'radar') renderRadarAndChainFlow();
         else if (state.activeTab === 'tools') renderToolsTab();
         else if (state.activeTab === 'research') renderResearchHub();
@@ -2984,89 +3186,352 @@
       }
 
       // ============================================================
-      // 8. TAB 3: MEMECOIN TRADING RADAR (GECKOTERMINAL + PERP MEMES)
+      // 8. TAB 1 (DEFAULT): UNDERVALUED ALTCOIN VALUATION WORKBENCH
       // ============================================================
-      function renderMemesTab() {
-        const net = state.memes.net;
-        const filter = state.memes.filter;
-        const pools = state.memes.cache[net];
-        const statusEl = document.getElementById('memeChainStatus');
-        const tbody = document.getElementById('memeOnchainTbody');
+      function renderValuationTab() {
+        const alts = state.coins.filter((c) => c.symbol !== 'BTC' && c.marketCap > 0);
+        const withFees = alts.filter((c) => c.annFees && c.annFees >= 100000);
+        const lowPf = withFees.filter((c) => c.pfRatio != null && c.pfRatio <= 25).sort((a, b) => a.pfRatio - b.pfRatio);
+        const accumList = alts.filter((c) => c.athDrop != null && c.athDrop <= -55 && (c.volMc >= 12 || c.oiMc >= 6));
+        const lowFdvHigh = alts.filter((c) => c.fdvMc != null && c.fdvMc < 1.6 && c.valScore >= 68);
+        const totalAnnFees = withFees.reduce((s, c) => s + c.annFees, 0);
 
-        if (state.memes.loading && !pools) {
-          statusEl.textContent = `· ${net.toUpperCase()} 트렌딩 불러오는 중...`;
-          tbody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-[var(--muted-foreground)]">${net.toUpperCase()} 온체인 트렌딩 밈코인 풀을 불러오는 중입니다...</td></tr>`;
-        } else if (!pools) {
-          fetchGeckoTerminalMemes(net);
-        } else {
-          let rows = pools.filter((p) => {
-            if (filter === 'safe' && !(p.liq >= 50000)) return false;
-            if (filter === 'buy' && !(p.buyPct >= 55)) return false;
-            if (filter === 'pump1h' && !(p.h1 >= 5)) return false;
-            return true;
+        document.getElementById('valKpis').innerHTML = `
+          <div class="surface-card rounded-xl p-4">
+            <div class="flex items-center justify-between gap-1"><span class="text-xs text-[var(--muted-foreground)]">실매출 확인 알트</span><span class="sig-pill">DefiLlama</span></div>
+            <div class="text-xl font-bold tabular mt-1">${withFees.length}종목</div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular mt-1">합산 연환산 수수료 ${fmtCurrency(totalAnnFees, { compact: true })}</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="flex items-center justify-between gap-1"><span class="text-xs text-[var(--muted-foreground)]">초저평가 매출주 (P/F ≤ 25x)</span><span class="sig-pill" style="color:var(--success);">저평가</span></div>
+            <div class="text-xl font-bold tabular mt-1" style="color:var(--success);">${lowPf.length}종목</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-1">${lowPf[0] ? `최저 ${escapeHtml(lowPf[0].symbol)} (${lowPf[0].pfRatio.toFixed(1)}x)` : '수수료 데이터 로딩 중'}</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="flex items-center justify-between gap-1"><span class="text-xs text-[var(--muted-foreground)]">바닥권 매집 포착</span><span class="sig-pill" style="color:var(--warning);">수급 유입</span></div>
+            <div class="text-xl font-bold tabular mt-1">${accumList.length}종목</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">ATH -55%↓ &amp; 거래·OI 활발</div>
+          </div>
+          <div class="surface-card rounded-xl p-4">
+            <div class="flex items-center justify-between gap-1"><span class="text-xs text-[var(--muted-foreground)]">저희석 알짜 후보</span><span class="sig-pill">FDV &lt; 1.6x</span></div>
+            <div class="text-xl font-bold tabular mt-1">${lowFdvHigh.length}종목</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">언락 부담 낮음 + 68점 이상</div>
+          </div>
+        `;
+
+        drawSweetSpotMap();
+        renderCatchupCalculator();
+        renderValuationTable();
+      }
+
+      function drawSweetSpotMap() {
+        const canvas = document.getElementById('sweetSpotCanvas');
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas);
+        const colors = getThemeColors();
+        const mode = state.valuation.mapMode;
+        const subEl = document.getElementById('sweetSpotSubtitle');
+        const alts = state.coins.filter((c) => c.symbol !== 'BTC' && c.marketCap > 0);
+
+        const padL = 52, padR = 20, padT = 18, padB = 34;
+        const cw = w - padL - padR, ch = h - padT - padB;
+        const points = [];
+
+        if (mode === 'dilution') {
+          if (subEl) subEl.textContent = '좌측 하단 초록 음영(저희석 FDV/MC ≤ 1.8x + 낙폭 -50%↓) 구역의 점을 클릭해 보세요.';
+          // X: FDV/MC (1.0 ~ 4.0 clamped), Y: ATH drop (-95% bottom ~ 0% top)
+          const minX = 0.9, maxX = 4.0, minY = -98, maxY = 0;
+          const toX = (v) => padL + ((Math.min(maxX, Math.max(minX, v)) - minX) / (maxX - minX)) * cw;
+          const toY = (v) => padT + ((maxY - Math.min(maxY, Math.max(minY, v))) / (maxY - minY)) * ch;
+
+          // Shaded Sweet Spot zone (FDV/MC 0.9~1.8, ATH -50%~-98%)
+          const sx1 = toX(0.9), sx2 = toX(1.8), sy1 = toY(-50), sy2 = toY(-98);
+          ctx.fillStyle = colors.success + '18';
+          ctx.fillRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+          ctx.strokeStyle = colors.success + '55';
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+          ctx.setLineDash([]);
+          ctx.fillStyle = colors.success;
+          ctx.font = '700 11px -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('💎 스위트 스팟 (저희석 · 낙폭과대)', sx1 + 8, sy1 + 16);
+
+          // Grid lines
+          ctx.strokeStyle = colors.border; ctx.lineWidth = 1;
+          [1, 1.5, 2, 3, 4].forEach((xv) => {
+            const x = toX(xv);
+            ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+            ctx.fillStyle = colors.muted; ctx.font = '11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`${xv.toFixed(1)}x`, x, h - 14);
           });
-          statusEl.textContent = `· ${net.toUpperCase()} 실시간 (${rows.length}풀)`;
-          if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-[var(--muted-foreground)]">선택한 안전/수급 조건에 맞는 풀이 없습니다.</td></tr>`;
-          } else {
-            tbody.innerHTML = rows.map((p) => {
-              const risk = p.liq < 25000 || p.ageH < 6
-                ? ['초고위험', 'var(--error)']
-                : (p.liq < 100000 ? ['변동성 주의', 'var(--warning)'] : ['유동성 양호', 'var(--success)']);
-              const buyCol = p.buyPct >= 55 ? 'var(--success)' : (p.buyPct <= 45 ? 'var(--error)' : 'var(--warning)');
-              const dexUrl = `https://dexscreener.com/${encodeURIComponent(p.net === 'eth' ? 'ethereum' : p.net)}/${encodeURIComponent(p.address)}`;
-              return `
-                <tr class="table-row-hover">
-                  <td class="py-2.5 px-3">
-                    <div class="font-semibold">${escapeHtml(p.name)}</div>
-                    <div class="text-xs text-[var(--muted-foreground)]">생성 ${timeAgoLabel(p.createdAt)}</div>
-                  </td>
-                  <td class="py-2.5 px-2 text-right font-medium tabular">${fmtCurrency(p.price)}</td>
-                  <td class="py-2.5 px-2 text-right tabular" style="${pctColorStyle(p.m5)}">${fmtPct(p.m5)}</td>
-                  <td class="py-2.5 px-2 text-right font-medium tabular" style="${pctColorStyle(p.h1)}">${fmtPct(p.h1)}</td>
-                  <td class="py-2.5 px-2 text-right font-semibold tabular" style="${pctColorStyle(p.h24)}">${fmtPct(p.h24)}</td>
-                  <td class="py-2.5 px-2 text-right tabular">${fmtCurrency(p.vol24, { compact: true })}</td>
-                  <td class="py-2.5 px-2 text-right tabular font-medium">${fmtCurrency(p.liq, { compact: true })}</td>
-                  <td class="py-2.5 px-2 text-right tabular text-[var(--muted-foreground)]">${p.fdv ? fmtCurrency(p.fdv, { compact: true }) : '—'}</td>
-                  <td class="py-2.5 px-2">
-                    <div class="flex items-center justify-between gap-1.5 text-xs tabular mb-0.5 whitespace-nowrap">
-                      <span class="shrink-0" style="color:${buyCol}; font-weight:600;">매수 ${p.buyPct.toFixed(0)}%</span>
-                      <span class="text-[var(--muted-foreground)]">${p.buys >= 1000 ? (p.buys / 1000).toFixed(1) + 'K' : p.buys}/${p.sells >= 1000 ? (p.sells / 1000).toFixed(1) + 'K' : p.sells}</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
-                      <div class="h-full rounded-full" style="width:${Math.min(100, Math.max(0, p.buyPct)).toFixed(0)}%; background-color:${buyCol};"></div>
-                    </div>
-                  </td>
-                  <td class="py-2.5 px-2 text-center"><span class="px-1.5 py-0.5 rounded-full text-xs font-medium" style="color:${risk[1]}; border:1px solid ${risk[1]};">${risk[0]}</span></td>
-                  <td class="py-2.5 px-3 text-right">
-                    <a href="${dexUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline font-medium">DexScreener ↗</a>
-                  </td>
-                </tr>
-              `;
-            }).join('');
+          [-20, -40, -60, -80].forEach((yv) => {
+            const y = toY(yv);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillStyle = colors.muted; ctx.font = '11px -apple-system, sans-serif'; ctx.textAlign = 'right';
+            ctx.fillText(`${yv}%`, padL - 7, y + 4);
+          });
+          ctx.fillStyle = colors.muted; ctx.font = '600 11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('← 희석 낮음 (안전) · FDV / MC · 희석 높음 →', padL + cw / 2, h - 2);
+
+          const pool = alts.filter((c) => c.fdvMc != null && c.athDrop != null).slice(0, 85);
+          pool.forEach((c) => {
+            const px = toX(c.fdvMc), py = toY(c.athDrop);
+            const r = Math.max(4.5, Math.min(11, 3 + Math.log10(Math.max(1e7, c.marketCap) / 1e7) * 2.1));
+            const col = c.rsBtc > 2 ? colors.success : (c.rsBtc < -2 ? colors.error : colors.warning);
+            points.push({ coin: c, x: px, y: py, r, col });
+          });
+        } else {
+          if (subEl) subEl.textContent = '좌측 상단 초록 음영(저평가 P/F ≤ 35x + 수수료 성장 +%)에 있는 진짜 매출 성장주를 찾아보세요.';
+          // X: P/F ratio (0 ~ 120), Y: 7d fee growth (-50% ~ +80%)
+          const minX = 0, maxX = 120, minY = -50, maxY = 80;
+          const toX = (v) => padL + ((Math.min(maxX, Math.max(minX, v)) - minX) / (maxX - minX)) * cw;
+          const toY = (v) => padT + ((maxY - Math.min(maxY, Math.max(minY, v))) / (maxY - minY)) * ch;
+
+          // Shaded Sweet Spot zone (P/F 0~35, 7d fee chg 0~+80%)
+          const sx1 = toX(0), sx2 = toX(35), sy1 = toY(80), sy2 = toY(0);
+          ctx.fillStyle = colors.success + '18';
+          ctx.fillRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+          ctx.strokeStyle = colors.success + '55';
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+          ctx.setLineDash([]);
+          ctx.fillStyle = colors.success;
+          ctx.font = '700 11px -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('💰 저평가 · 매출 성장 구역', sx1 + 8, sy1 + 16);
+
+          ctx.strokeStyle = colors.border; ctx.lineWidth = 1;
+          [0, 20, 40, 60, 90, 120].forEach((xv) => {
+            const x = toX(xv);
+            ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+            ctx.fillStyle = colors.muted; ctx.font = '11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`${xv}x`, x, h - 14);
+          });
+          [-40, -20, 0, 20, 40, 60].forEach((yv) => {
+            const y = toY(yv);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillStyle = colors.muted; ctx.font = '11px -apple-system, sans-serif'; ctx.textAlign = 'right';
+            ctx.fillText(`${yv >= 0 ? '+' : ''}${yv}%`, padL - 7, y + 4);
+          });
+          ctx.fillStyle = colors.muted; ctx.font = '600 11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('← 싸다 (저평가) · P/F 배수 (시총÷연환산 수수료) · 비싸다 →', padL + cw / 2, h - 2);
+
+          const pool = alts.filter((c) => c.pfRatio != null && c.pfRatio <= 160).slice(0, 80);
+          if (!pool.length) {
+            ctx.fillStyle = colors.muted; ctx.font = '12px -apple-system, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('DefiLlama 실매출(Fees) 데이터를 불러오는 중입니다...', w / 2, h / 2);
           }
+          pool.forEach((c) => {
+            const px = toX(c.pfRatio), py = toY(c.fees7dChg ?? 0);
+            const r = Math.max(5, Math.min(12, 3.5 + Math.log10(Math.max(1e6, c.annFees) / 1e6) * 2.3));
+            const col = c.rsBtc > 2 ? colors.success : (c.rsBtc < -2 ? colors.error : colors.warning);
+            points.push({ coin: c, x: px, y: py, r, col });
+          });
         }
 
-        // Perp-listed memecoins board (Hyperliquid live)
-        const memePerps = state.futures.list.filter((d) => d.isMeme).sort((a, b) => b.vol24h - a.vol24h);
-        document.getElementById('memePerpCount').textContent = `${memePerps.length}종목`;
-        const pTbody = document.getElementById('memePerpTbody');
-        pTbody.innerHTML = memePerps.length
-          ? memePerps.map((d) => {
-              const sig = d.aprPct <= -5 ? ['🔥 숏 스퀴즈 주의', 'var(--success)'] : (d.aprPct >= 30 ? ['⚠️ 롱 과열', 'var(--error)'] : (d.volOi >= 2 ? ['⚡ 수급 활발', 'var(--warning)'] : ['중립', 'var(--muted-foreground)']));
-              return `
-                <tr class="table-row-hover">
-                  <td class="py-2.5 px-3 font-semibold">${escapeHtml(d.symbol)}</td>
-                  <td class="py-2.5 px-2 text-right tabular">${fmtCurrency(d.markPrice)}</td>
-                  <td class="py-2.5 px-2 text-right font-semibold tabular" style="${pctColorStyle(d.change24h)}">${fmtPct(d.change24h)}</td>
-                  <td class="py-2.5 px-2 text-right font-semibold tabular" style="${pctColorStyle(d.aprPct)}">${fmtPct(d.aprPct)}</td>
-                  <td class="py-2.5 px-2 text-right tabular">${fmtCurrency(d.oiUsd, { compact: true })}</td>
-                  <td class="py-2.5 px-2 text-right tabular">${fmtCurrency(d.vol24h, { compact: true })}</td>
-                  <td class="py-2.5 px-3 text-right font-medium" style="color:${sig[1]};">${sig[0]}</td>
+        // Draw dots + smart non-overlapping labels for top scored coins
+        const labeled = [];
+        points.sort((a, b) => a.coin.valScore - b.coin.valScore);
+        points.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fillStyle = pt.col + 'cc';
+          ctx.fill();
+          ctx.strokeStyle = colors.card;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        });
+        [...points].sort((a, b) => b.coin.valScore - a.coin.valScore).slice(0, 18).forEach((pt) => {
+          if (labeled.some((o) => Math.hypot(o.x - pt.x, o.y - pt.y) < 34)) return;
+          labeled.push(pt);
+          ctx.fillStyle = colors.fg;
+          ctx.font = '700 10.5px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(pt.coin.symbol, pt.x, pt.y - pt.r - 3);
+        });
+        state.valuation.mapPoints = points;
+      }
+
+      function renderCatchupCalculator() {
+        const out = document.getElementById('catchupOutput');
+        if (!out) return;
+        const target = findCoinById(state.valuation.targetId) || state.coins.find((c) => c.symbol !== 'BTC');
+        const bench = findCoinById(state.valuation.benchId) || pickSectorLeader(target);
+        if (!target || !bench || !target.marketCap || !bench.marketCap) {
+          out.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">종목 데이터를 불러오는 중입니다...</div>`;
+          return;
+        }
+        const fdvFactor = target.fdvMc && target.fdvMc > 1 ? target.fdvMc : 1;
+        const curRatioPct = (target.marketCap / bench.marketCap) * 100;
+        const steps = [0.10, 0.25, 0.50, 1.00];
+        const rowsHtml = steps.map((frac) => {
+          const targetMc = bench.marketCap * frac;
+          const mult = targetMc / target.marketCap;
+          const realMult = mult / fdvFactor;
+          const targetPx = target.price * mult;
+          const col = mult >= 2 ? 'var(--success)' : (mult >= 1 ? 'var(--foreground)' : 'var(--muted-foreground)');
+          return `
+            <tr class="table-row-hover">
+              <td class="px-2 py-2 font-medium">대장주의 ${(frac * 100).toFixed(0)}%</td>
+              <td class="px-2 py-2 text-right tabular text-[var(--muted-foreground)]">${fmtCurrency(targetMc, { compact: true })}</td>
+              <td class="px-2 py-2 text-right font-semibold tabular">${fmtCurrency(targetPx)}</td>
+              <td class="px-2 py-2 text-right font-bold tabular" style="color:${col};">${mult.toFixed(2)}배</td>
+              <td class="px-2 py-2 text-right tabular text-[var(--muted-foreground)]">${fdvFactor > 1.15 ? `${realMult.toFixed(2)}배` : '동일'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        out.innerHTML = `
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">${escapeHtml(target.symbol)} <span class="font-normal text-[var(--muted-foreground)]">(${fmtCurrency(target.marketCap, { compact: true })})</span></span>
+              <span class="sig-pill">현재 대장주의 ${curRatioPct.toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.min(100, Math.max(2, curRatioPct)).toFixed(1)}%; background-color:var(--chart-1, var(--primary));"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11.5px] text-[var(--muted-foreground)] tabular">
+              <span>${escapeHtml(target.symbol)} P/F: <strong>${target.pfRatio != null ? target.pfRatio.toFixed(1) + 'x' : '—'}</strong> · FDV/MC: <strong>${target.fdvMc ? target.fdvMc.toFixed(2) + 'x' : '—'}</strong></span>
+              <span>${escapeHtml(bench.symbol)} 시총: <strong>${fmtCurrency(bench.marketCap, { compact: true })}</strong></span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-[var(--content)] text-[var(--muted-foreground)]">
+                <tr>
+                  <th class="px-2 py-1.5">목표 구간</th>
+                  <th class="px-2 py-1.5 text-right">목표 시총</th>
+                  <th class="px-2 py-1.5 text-right">예상 가격</th>
+                  <th class="px-2 py-1.5 text-right">상승 배수</th>
+                  <th class="px-2 py-1.5 text-right" title="FDV 완전희석 반영 시 실질 상승 배수">희석 반영</th>
                 </tr>
-              `;
-            }).join('')
-          : `<tr><td colspan="7" class="py-8 text-center text-[var(--muted-foreground)]">Hyperliquid 밈코인 선물 데이터를 불러오는 중...</td></tr>`;
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          ${fdvFactor >= 2.2
+            ? `<div class="rounded-lg border border-[var(--warning)]/40 bg-[var(--content)] px-3 py-2 text-xs" style="color:var(--warning);">⚠️ <strong>${escapeHtml(target.symbol)}</strong>는 FDV/MC가 <strong>${fdvFactor.toFixed(2)}배</strong>로 미유통 물량이 많아요. "희석 반영" 배수를 기준으로 보수적으로 잡으세요.</div>`
+            : `<div class="text-[11.5px] text-[var(--muted-foreground)]">✓ FDV/MC ${fdvFactor.toFixed(2)}배로 희석 부담이 크지 않아 시총 상승이 가격에 잘 반영되는 구조예요.</div>`}
+        `;
+      }
+
+      function renderValuationTable() {
+        const { preset, search, mcapTier, sector, limit, sortBy, sortDir } = state.valuation;
+        const q = search.trim().toLowerCase();
+        const tbody = document.getElementById('valTbody');
+        const footer = document.getElementById('valFooter');
+        if (!tbody) return;
+
+        let rows = state.coins.filter((c) => {
+          if (c.symbol === 'BTC') return false;
+          if (q && !c.symbol.toLowerCase().includes(q) && !c.name.toLowerCase().includes(q)) return false;
+          if (sector !== 'ALL' && c.sector !== sector) return false;
+          if (mcapTier === 'large' && !(c.marketCap >= 5e9)) return false;
+          if (mcapTier === 'mid' && !(c.marketCap >= 5e8 && c.marketCap < 5e9)) return false;
+          if (mcapTier === 'small' && !(c.marketCap > 0 && c.marketCap < 5e8)) return false;
+          if (preset === 'lowpf' && !(c.pfRatio != null && c.pfRatio <= 30)) return false;
+          if (preset === 'accum' && !(c.athDrop != null && c.athDrop <= -55 && (c.volMc >= 12 || c.oiMc >= 6 || c.rsBtc > 2))) return false;
+          if (preset === 'feegrowth' && !(c.fees7dChg != null && c.fees7dChg >= 10)) return false;
+          if (preset === 'lowmctvl' && !(c.mcTvl != null && c.mcTvl < 1.2)) return false;
+          if (preset === 'lowfdv' && !(c.fdvMc != null && c.fdvMc < 1.6)) return false;
+          return true;
+        });
+
+        rows.sort((a, b) => {
+          if (sortBy === 'symbol') return sortDir === 'asc' ? a.symbol.localeCompare(b.symbol) : b.symbol.localeCompare(a.symbol);
+          const va = a[sortBy] == null ? (sortDir === 'asc' ? Infinity : -Infinity) : a[sortBy];
+          const vb = b[sortBy] == null ? (sortDir === 'asc' ? Infinity : -Infinity) : b[sortBy];
+          return sortDir === 'asc' ? va - vb : vb - va;
+        });
+
+        document.getElementById('valCount').textContent = `(${rows.length}종목)`;
+        if (!rows.length) {
+          footer.classList.add('hidden');
+          tbody.innerHTML = `<tr><td colspan="12" class="py-10 text-center text-[var(--muted-foreground)]">조건에 일치하는 저평가 알트코인이 없습니다. 필터를 완화해 보세요.</td></tr>`;
+          return;
+        }
+
+        const visible = rows.slice(0, limit);
+        if (rows.length > visible.length) {
+          footer.classList.remove('hidden');
+          document.getElementById('valShowingText').textContent = `${visible.length} / ${rows.length}종목 표시 중`;
+        } else {
+          footer.classList.add('hidden');
+        }
+
+        tbody.innerHTML = visible.map((c) => {
+          const watched = state.watchlist.includes(c.id);
+          const pfCol = c.pfRatio == null ? 'var(--muted-foreground)' : (c.pfRatio <= 15 ? 'var(--success)' : (c.pfRatio <= 35 ? 'var(--warning)' : 'var(--foreground)'));
+          const fdvCol = c.fdvMc == null ? 'var(--muted-foreground)' : (c.fdvMc <= 1.5 ? 'var(--success)' : (c.fdvMc >= 2.8 ? 'var(--error)' : 'var(--warning)'));
+          const tvlCol = c.mcTvl == null ? 'var(--muted-foreground)' : (c.mcTvl < 1.0 ? 'var(--success)' : (c.mcTvl > 5 ? 'var(--error)' : 'var(--foreground)'));
+          const vsCol = c.valScore >= 72 ? 'var(--success)' : (c.valScore >= 55 ? 'var(--warning)' : 'var(--muted-foreground)');
+          return `
+            <tr class="table-row-hover cursor-pointer" data-val-id="${escapeHtml(c.id)}">
+              <td class="px-3 text-center">
+                <button type="button" data-vstar="${escapeHtml(c.id)}" class="text-sm leading-none" style="color:${watched ? 'var(--warning)' : 'var(--muted-foreground)'};">${watched ? '★' : '☆'}</button>
+              </td>
+              <td class="px-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${c.image ? `<img src="${escapeHtml(c.image)}" alt="" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full shrink-0" />` : ''}
+                  <div class="min-w-0">
+                    <div class="font-semibold flex items-center gap-1.5">
+                      <span>${escapeHtml(c.symbol)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-[11px] font-normal bg-[var(--content)] text-[var(--muted-foreground)] truncate max-w-[90px]">${escapeHtml(c.sector)}</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[135px]">${escapeHtml(c.name)}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-2 text-right tabular">
+                <div class="font-semibold">${fmtCurrency(c.price)}</div>
+                <div class="text-[11.5px]" style="${pctColorStyle(c.change7d)}">${fmtPct(c.change7d)} 7d</div>
+              </td>
+              <td class="px-2 text-right tabular text-[var(--muted-foreground)]">${c.athDrop != null ? c.athDrop.toFixed(1) + '%' : '—'}</td>
+              <td class="px-2 text-right tabular">${fmtCurrency(c.marketCap, { compact: true })}</td>
+              <td class="px-2 text-right tabular font-medium" style="color:${fdvCol};">${c.fdvMc != null ? c.fdvMc.toFixed(2) + 'x' : '—'}</td>
+              <td class="px-2 text-right tabular">
+                <div class="font-semibold">${c.annFees ? fmtCurrency(c.annFees, { compact: true }) : '—'}</div>
+                ${c.fees7dChg != null ? `<div class="text-[11px]" style="${pctColorStyle(c.fees7dChg)}">7d ${fmtPct(c.fees7dChg)}</div>` : ''}
+              </td>
+              <td class="px-2 text-right tabular font-bold" style="color:${pfCol};">${c.pfRatio != null ? (c.pfRatio >= 100 ? Math.round(c.pfRatio) + 'x' : c.pfRatio.toFixed(1) + 'x') : '—'}</td>
+              <td class="px-2 text-right tabular font-medium" style="color:${tvlCol};">${c.mcTvl != null ? c.mcTvl.toFixed(2) + 'x' : '—'}</td>
+              <td class="px-2 text-right whitespace-nowrap">
+                <span class="sig-pill" style="color:${c.accumColor};">${c.accumLabel}</span>
+                <div class="text-[11px] text-[var(--muted-foreground)] tabular mt-0.5">Vol ${c.volMc.toFixed(0)}%${c.oiMc >= 1 ? ` · OI ${c.oiMc.toFixed(0)}%` : ''}</div>
+              </td>
+              <td class="px-2 text-right tabular">
+                <span class="inline-block px-2 py-0.5 rounded-full font-bold text-xs" style="color:${vsCol}; border:1px solid ${vsCol};">${c.valScore}점</span>
+              </td>
+              <td class="px-3 text-right">
+                <button type="button" data-catchup-id="${escapeHtml(c.id)}" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[11.5px] font-medium hover:bg-[var(--content)] whitespace-nowrap">키맞추기</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-vstar]').forEach((b) => {
+          b.onclick = (e) => { e.stopPropagation(); toggleWatchlist(b.dataset.vstar); renderValuationTable(); };
+        });
+        tbody.querySelectorAll('[data-catchup-id]').forEach((b) => {
+          b.onclick = (e) => {
+            e.stopPropagation();
+            const cid = b.dataset.catchupId;
+            state.valuation.targetId = cid;
+            const leader = pickSectorLeader(findCoinById(cid));
+            if (leader) state.valuation.benchId = leader.id;
+            const tSel = document.getElementById('catchupTargetSelect');
+            const bSel = document.getElementById('catchupBenchSelect');
+            if (tSel) tSel.value = state.valuation.targetId;
+            if (bSel && state.valuation.benchId) bSel.value = state.valuation.benchId;
+            renderCatchupCalculator();
+            document.getElementById('catchupCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          };
+        });
+        tbody.querySelectorAll('tr[data-val-id]').forEach((tr) => {
+          tr.onclick = () => openCoinDrawer(tr.dataset.valId);
+        });
       }
 
       // ============================================================
@@ -4025,8 +4490,8 @@
             <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">RSI (14)</div><div class="font-semibold tabular mt-0.5">${coin.rsi.toFixed(1)}</div></div>
             <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">업비트 김프</div><div class="font-semibold tabular mt-0.5">${kp?.upbitKp != null ? fmtPct(kp.upbitKp) : '—'}</div></div>
             <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">선물 펀딩 APR</div><div class="font-semibold tabular mt-0.5" style="${perp ? pctColorStyle(perp.aprPct) : ''}">${perp ? fmtPct(perp.aprPct) : '—'}</div></div>
-            <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">선물 OI (HL)</div><div class="font-semibold tabular mt-0.5">${perp ? fmtCurrency(perp.oiUsd, { compact: true }) : '—'}</div></div>
-            <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">시가총액</div><div class="font-semibold tabular mt-0.5">${fmtCurrency(coin.marketCap, { compact: true })}</div></div>
+            <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">연환산 수수료</div><div class="font-semibold tabular mt-0.5">${coin.annFees ? fmtCurrency(coin.annFees, { compact: true }) : '—'}</div></div>
+            <div class="surface-card rounded-lg p-2.5"><div class="text-[var(--muted-foreground)]">P/F 배수 (시총÷수수료)</div><div class="font-semibold tabular mt-0.5" style="${coin.pfRatio != null && coin.pfRatio <= 25 ? 'color:var(--success);' : ''}">${coin.pfRatio != null ? coin.pfRatio.toFixed(1) + 'x' : '—'}</div></div>
           </div>
         `;
 
@@ -4102,7 +4567,7 @@
           themeBtnEl.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
         }
         document.getElementById('currencyToggle').onclick = (e) => { state.currency = state.currency === 'USD' ? 'KRW' : 'USD'; e.currentTarget.textContent = state.currency; renderAllVisible(); };
-        document.getElementById('refreshBtn').onclick = () => { state.seriesCache = {}; state.categoryCache = {}; state.memes.cache = {}; loadAllData(); };
+        document.getElementById('refreshBtn').onclick = () => { state.seriesCache = {}; state.categoryCache = {}; loadAllData(); };
 
         document.addEventListener('keydown', (e) => {
           if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); document.getElementById('globalSearch').focus(); }
@@ -4196,20 +4661,70 @@
         });
         document.getElementById('derivSymbolSelect').onchange = async (e) => { state.futures.lsSymbol = e.target.value; drawLsRatioChart(await getDerivRatios(e.target.value)); };
 
-        // Tab 3: Memecoins
-        document.querySelectorAll('.meme-net-btn').forEach((b) => {
+        // Tab 1: Undervalued Altcoin Valuation Workbench
+        document.querySelectorAll('.map-mode-btn').forEach((b) => {
           b.onclick = () => {
-            document.querySelectorAll('.meme-net-btn').forEach((x) => { x.classList.remove('chip-active'); x.classList.add('text-[var(--muted-foreground)]'); });
+            document.querySelectorAll('.map-mode-btn').forEach((x) => { x.classList.remove('chip-active'); x.classList.add('text-[var(--muted-foreground)]'); });
             b.classList.add('chip-active'); b.classList.remove('text-[var(--muted-foreground)]');
-            state.memes.net = b.dataset.memeNet;
-            fetchGeckoTerminalMemes(state.memes.net).then(() => renderMemesTab());
+            state.valuation.mapMode = b.dataset.mapMode; drawSweetSpotMap();
           };
         });
-        document.querySelectorAll('.meme-filter-btn').forEach((b) => {
+        const mapCanvas = document.getElementById('sweetSpotCanvas');
+        const findNearestMapPoint = (e) => {
+          const rect = mapCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+          let best = null, bestDist = 16;
+          (state.valuation.mapPoints || []).forEach((pt) => {
+            const d = Math.hypot(pt.x - mx, pt.y - my);
+            if (d <= Math.max(pt.r + 5, 11) && d < bestDist) { best = pt; bestDist = d; }
+          });
+          return best;
+        };
+        mapCanvas.onmousemove = (e) => {
+          const pt = findNearestMapPoint(e);
+          if (!pt) { hideTooltip(); return; }
+          const c = pt.coin;
+          showTooltip(e.clientX, e.clientY, `
+            <div class="font-bold">${escapeHtml(c.symbol)} · ${escapeHtml(c.name)}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5 tabular">
+              저평가 <strong>${c.valScore}점</strong> · 시총 ${fmtCurrency(c.marketCap, { compact: true })}<br/>
+              ATH ${c.athDrop != null ? c.athDrop.toFixed(1) + '%' : '—'} · FDV/MC ${c.fdvMc != null ? c.fdvMc.toFixed(2) + 'x' : '—'}<br/>
+              P/F ${c.pfRatio != null ? c.pfRatio.toFixed(1) + 'x' : '—'} · 7d vs BTC ${fmtPct(c.rsBtc)}
+            </div>
+          `);
+        };
+        mapCanvas.onmouseleave = hideTooltip;
+        mapCanvas.onclick = (e) => {
+          const pt = findNearestMapPoint(e);
+          if (pt) { hideTooltip(); openCoinDrawer(pt.coin.id); }
+        };
+
+        document.getElementById('catchupTargetSelect').onchange = (e) => {
+          state.valuation.targetId = e.target.value;
+          const leader = pickSectorLeader(findCoinById(e.target.value));
+          if (leader) { state.valuation.benchId = leader.id; document.getElementById('catchupBenchSelect').value = leader.id; }
+          renderCatchupCalculator();
+        };
+        document.getElementById('catchupBenchSelect').onchange = (e) => {
+          state.valuation.benchId = e.target.value; renderCatchupCalculator();
+        };
+        document.querySelectorAll('.val-preset-btn').forEach((b) => {
           b.onclick = () => {
-            document.querySelectorAll('.meme-filter-btn').forEach((x) => { x.classList.remove('chip-active'); x.classList.add('chip-idle'); });
+            document.querySelectorAll('.val-preset-btn').forEach((x) => { x.classList.remove('chip-active'); x.classList.add('chip-idle'); });
             b.classList.add('chip-active'); b.classList.remove('chip-idle');
-            state.memes.filter = b.dataset.memeFilter; renderMemesTab();
+            state.valuation.preset = b.dataset.valPreset; state.valuation.limit = 60; renderValuationTable();
+          };
+        });
+        document.getElementById('valSearch').oninput = (e) => { state.valuation.search = e.target.value; renderValuationTable(); };
+        document.getElementById('valMcapFilter').onchange = (e) => { state.valuation.mcapTier = e.target.value; renderValuationTable(); };
+        document.getElementById('valSectorFilter').onchange = (e) => { state.valuation.sector = e.target.value; renderValuationTable(); };
+        document.getElementById('valLoadMoreBtn').onclick = () => { state.valuation.limit += 50; renderValuationTable(); };
+        document.querySelectorAll('th[data-val-sort]').forEach((th) => {
+          th.onclick = () => {
+            const c = th.dataset.valSort;
+            if (state.valuation.sortBy === c) state.valuation.sortDir = state.valuation.sortDir === 'desc' ? 'asc' : 'desc';
+            else { state.valuation.sortBy = c; state.valuation.sortDir = (c === 'pfRatio' || c === 'fdvMc' || c === 'mcTvl' || c === 'athDrop' || c === 'symbol') ? 'asc' : 'desc'; }
+            renderValuationTable();
           };
         });
 
@@ -4391,6 +4906,7 @@
       }
 
       setFallbackBaseline();
+      enrichCoinsValuation();
       populateSelectOptions();
       wireEvents();
       renderAllVisible();
