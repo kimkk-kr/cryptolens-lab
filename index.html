@@ -2081,9 +2081,28 @@
       }
 
       async function fetchDerivExchanges() {
+        const hlOi = state.futures.list.reduce((s, d) => s + (d.oiUsd || 0), 0);
+        const hlVol = state.futures.list.reduce((s, d) => s + (d.vol24h || 0), 0);
+        const applyFallback = () => {
+          const base = [
+            { name: 'Binance', oiUsd: 22.4e9, vol24hUsd: 46.0e9, isDex: false },
+            { name: 'OKX', oiUsd: 5.9e9, vol24hUsd: 20.8e9, isDex: false },
+            { name: 'Gate', oiUsd: 9.7e9, vol24hUsd: 11.1e9, isDex: false },
+            { name: 'Hyperliquid', oiUsd: hlOi > 0 ? hlOi : 5.7e9, vol24hUsd: hlVol > 0 ? hlVol : 7.8e9, isDex: true },
+            { name: 'Bybit', oiUsd: 4.3e9, vol24hUsd: 10.3e9, isDex: false },
+            { name: 'Bitget', oiUsd: 3.1e9, vol24hUsd: 5.4e9, isDex: false },
+            { name: 'MEXC', oiUsd: 2.9e9, vol24hUsd: 7.2e9, isDex: false },
+            { name: 'KuCoin', oiUsd: 1.6e9, vol24hUsd: 1.5e9, isDex: false },
+            { name: 'Deribit', oiUsd: 1.4e9, vol24hUsd: 1.2e9, isDex: false },
+            { name: 'dYdX', oiUsd: 0.35e9, vol24hUsd: 0.65e9, isDex: true }
+          ].sort((a, b) => b.oiUsd - a.oiUsd);
+          const tot = base.reduce((s, r) => s + r.oiUsd, 0) || 1;
+          base.forEach((r) => { r.sharePct = (r.oiUsd / tot) * 100; });
+          state.derivExchanges = { list: base, live: false, hlLive: hlOi > 0 };
+        };
         try {
-          const data = await fetchJson('https://api.coingecko.com/api/v3/derivatives/exchanges?order=open_interest_btc_desc&per_page=15', 8000);
-          if (!Array.isArray(data) || !data.length) return;
+          const data = await fetchJson('https://api.coingecko.com/api/v3/derivatives/exchanges?order=open_interest_btc_desc&per_page=15', 7000);
+          if (!Array.isArray(data) || !data.length) { applyFallback(); return; }
           const btcPx = state.coins.find((c) => c.symbol === 'BTC')?.price || state.futures.list.find((f) => f.symbol === 'BTC')?.markPrice || 65000;
           const rows = data.filter((x) => Number(x.open_interest_btc) > 0).map((x) => ({
             name: String(x.name || '').replace(/\s*\((Futures|Derivatives)\)\s*/i, '').trim(),
@@ -2095,8 +2114,10 @@
           }));
           const totalOi = rows.reduce((s, r) => s + r.oiUsd, 0) || 1;
           rows.forEach((r) => { r.sharePct = (r.oiUsd / totalOi) * 100; });
-          state.derivExchanges = { list: rows.slice(0, 12), live: true };
-        } catch (e) {}
+          state.derivExchanges = { list: rows.slice(0, 12), live: true, hlLive: true };
+        } catch (e) {
+          applyFallback();
+        }
       }
 
       async function hydrateChainFlowTvlChanges() {
@@ -2186,7 +2207,21 @@
           state.coins = raw.map((c) => normalizeCgCoin(c, btc7d, null));
           state.sources.coingecko = { label: 'CoinGecko (시세/ATH/FDV)', status: 'live', detail: `${state.coins.length}종목 실시간` };
         } else {
-          state.sources.coingecko = { label: 'CoinGecko (시세/ATH/FDV)', status: 'fallback', detail: '샘플 대체' };
+          // Sync live mark prices from Hyperliquid perps so BTC/alt prices & Kimchi Premium remain accurate
+          if (state.futures.list.length) {
+            const hlMap = new Map();
+            state.futures.list.forEach((f) => {
+              const isK = /^k[A-Z]/.test(f.symbol);
+              const sym = f.cleanSym || f.symbol.replace(/^k/, '');
+              const unitPx = isK ? (f.markPrice / 1000) : f.markPrice;
+              if (unitPx > 0) hlMap.set(sym, { price: unitPx, change24h: f.change24h });
+            });
+            state.coins.forEach((c) => {
+              const hl = hlMap.get(c.symbol);
+              if (hl) { c.price = hl.price; c.change24h = hl.change24h; }
+            });
+          }
+          state.sources.coingecko = { label: 'CoinGecko (시세/ATH/FDV)', status: 'fallback', detail: state.futures.list.length ? 'HL 시세 동기화' : '샘플 대체' };
         }
 
         // Fear & Greed
@@ -2761,7 +2796,7 @@
         const st = document.getElementById('derivExStatus');
         const tbody = document.getElementById('derivExTbody');
         if (!tbody) return;
-        if (st) st.textContent = state.derivExchanges.live ? `CoinGecko 실시간 (${list.length}개)` : 'API 제한 · 대기 중';
+        if (st) st.textContent = state.derivExchanges.live ? `CoinGecko 실시간 (${list.length}개)` : (state.derivExchanges.hlLive ? `스냅샷 + Hyperliquid 실시간` : '기준 스냅샷');
         if (!list.length) {
           tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">글로벌 선물 거래소 데이터를 불러오는 중입니다...</td></tr>`;
           return;
