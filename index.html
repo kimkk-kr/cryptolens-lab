@@ -3161,8 +3161,9 @@
         if (!rawSym) return;
         const sym = /^[a-zA-Z0-9._-]+$/.test(rawSym) ? rawSym.toUpperCase() : rawSym;
         const matched = state.coins.find((c) => (id && c.id === id) || c.symbol.toUpperCase() === sym.toUpperCase() || c.name.toLowerCase() === rawSym.toLowerCase());
+        const cleanName = (name && !String(name).startsWith('@') && !String(name).startsWith('Hyperliquid ')) ? String(name).trim() : '';
         const finalSym = matched ? matched.symbol : sym;
-        const finalName = (name && String(name).trim()) || matched?.name || '';
+        const finalName = cleanName || matched?.name || '';
         const finalId = id || matched?.id || '';
 
         state.research.selectedCoin = finalSym;
@@ -3182,6 +3183,8 @@
           coinInput.value = (finalName && finalName.toUpperCase() !== finalSym.toUpperCase()) ? `${finalSym} (${finalName})` : finalSym;
         }
         const dd = document.getElementById('fxCoinDropdown');
+        if (state.research._searchTimer) { clearTimeout(state.research._searchTimer); state.research._searchTimer = null; }
+        state.research._searchSeq = (state.research._searchSeq || 0) + 1;
         if (dd) dd.classList.add('hidden');
 
         const knownHandles = COIN_HANDLE_MAP[finalSym] || state.research.handleCache[(finalId || finalSym).toLowerCase()] || [];
@@ -3224,8 +3227,6 @@
         const input = document.getElementById('fxCoinInput');
         const dd = document.getElementById('fxCoinDropdown');
         if (!input || !dd) return;
-        let timer = null;
-        let reqSeq = 0;
 
         function buildLocalMatches(q) {
           const seen = new Set();
@@ -3293,17 +3294,17 @@
         input.addEventListener('input', () => {
           const raw = input.value.trim();
           const q = raw.replace(/^\$/, '').toLowerCase();
-          clearTimeout(timer);
+          if (state.research._searchTimer) { clearTimeout(state.research._searchTimer); state.research._searchTimer = null; }
           if (!q) { dd.classList.add('hidden'); return; }
           const local = buildLocalMatches(q);
           const needRemote = q.length >= 2 && local.length < 6;
           renderDropdown(raw, local, needRemote);
           if (needRemote) {
-            const seq = ++reqSeq;
-            timer = setTimeout(async () => {
+            const seq = (state.research._searchSeq = (state.research._searchSeq || 0) + 1);
+            state.research._searchTimer = setTimeout(async () => {
               try {
                 const res = await fetchJson(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(q)}`, 4500);
-                if (seq !== reqSeq || !input.value.trim()) return;
+                if (seq !== state.research._searchSeq || !input.value.trim()) return;
                 const remote = (Array.isArray(res?.coins) ? res.coins : []).slice(0, 8).map((c) => ({
                   symbol: String(c.symbol || '').toUpperCase(),
                   name: c.name || '',
@@ -3317,9 +3318,9 @@
                     merged.push(r);
                   }
                 });
-                renderDropdown(input.value.trim(), merged.slice(0, 10), false);
+                if (seq === state.research._searchSeq) renderDropdown(input.value.trim(), merged.slice(0, 10), false);
               } catch (e) {
-                if (seq === reqSeq) renderDropdown(input.value.trim(), local, false);
+                if (seq === state.research._searchSeq) renderDropdown(input.value.trim(), local, false);
               }
             }, 320);
           }
