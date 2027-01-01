@@ -963,12 +963,23 @@
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 class="text-sm font-semibold">X 리서치 아티클 · 스레드 리더 (FxTwitter API v2)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">관심 코인을 누르고 X 검색 바로가기로 좋은 분석 글을 찾은 뒤, 링크를 붙여넣으면 본문과 스레드 전체를 여기서 읽고 보관할 수 있습니다.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">원하는 코인의 티커·풀네임을 직접 검색해 X 분석글·스레드를 찾고, 링크를 붙여넣으면 본문 전체를 여기서 읽고 보관할 수 있습니다.</p>
             </div>
             <span id="fxStatusPill" class="px-2 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] shrink-0">FxTwitter 준비됨</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5" id="researchCoinChips"></div>
+
+          <!-- Coin Ticker / Full-Name Search -->
+          <div class="relative flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--placeholder)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="fxCoinInput" type="text" autocomplete="off" placeholder="관심 코인 티커 또는 풀네임 검색 (예: TAO, Bittensor, VIRTUAL, AERO, FARTCOIN...)"
+                class="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs" />
+              <div id="fxCoinDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 surface-card rounded-xl shadow-xl overflow-hidden z-40 max-h-72 overflow-y-auto"></div>
+            </div>
+            <button id="fxCoinApplyBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)] shrink-0">코인 적용</button>
+          </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-2">
             <div class="lg:col-span-5 flex items-center gap-2">
@@ -1156,6 +1167,8 @@
         { id: 'u_sui1', symbol: 'SUI', name: 'Sui Foundation', date: '2027-01-01', usdM: 7.78, pctCirc: 0.86, type: 'Foundation', note: 'Foundation & Series', source: 'DefiLlama 공개', custom: false }
       ];
 
+      const QUICK_RESEARCH_COINS = ['BTC', 'ETH', 'SOL', 'HYPE', 'PEPE', 'DOGE', 'PUMP', 'WIF', 'AAVE', 'PENDLE', 'ENA', 'SUI', 'ONDO'];
+
       const COIN_HANDLE_MAP = {
         BTC: ['bitcoin', 'glassnode', 'BitcoinMagazine'],
         ETH: ['ethereum', 'vitalikbuterin', 'growthepie_eth'],
@@ -1169,7 +1182,44 @@
         PENDLE: ['pendle_fi', 'tn_pendle', 'DefiIgnas'],
         ENA: ['ethena_labs', 'leptokurtic_', 'DefiIgnas'],
         SUI: ['SuiNetwork', 'Mysten_Labs', 'DefiLlama'],
-        ONDO: ['OndoFinance', 'RWA_xyz', 'DefiIgnas']
+        ONDO: ['OndoFinance', 'RWA_xyz', 'DefiIgnas'],
+        TAO: ['opentensor', 'const_reborn', 'DefiIgnas'],
+        VIRTUAL: ['virtuals_io', 'DefiIgnas'],
+        RENDER: ['rendernetwork', 'DefiIgnas'],
+        AERO: ['AerodromeFi', 'base'],
+        FARTCOIN: ['MustStopMurad', 'ansem'],
+        PENGU: ['pudgypenguins', 'LucaNetz'],
+        BONK: ['bonk_inu', 'solana'],
+        POPCAT: ['Popcatsolana', 'MustStopMurad'],
+        TRUMP: ['GetTrumpMemes', 'solana'],
+        SPX: ['spx6900', 'MustStopMurad'],
+        MOODENG: ['MooDengSOL', 'ansem'],
+        ARB: ['arbitrum', 'OffchainLabs'],
+        OP: ['Optimism', 'base'],
+        AVAX: ['avax', 'el33th4xor'],
+        LINK: ['chainlink', 'SergeyNazarov'],
+        UNI: ['Uniswap', 'haydenzadams'],
+        JUP: ['JupiterExchange', 'weremeow'],
+        RAY: ['RaydiumProtocol', 'solana'],
+        TIA: ['CelestiaOrg', 'musalbas'],
+        INJ: ['injective', 'ericinjective'],
+        SEI: ['SeiNetwork', 'jayendra_jog'],
+        APT: ['Aptos', 'AptosLabs'],
+        NEAR: ['NEARProtocol', 'ilblackdragon'],
+        KAS: ['KaspaCurrency', 'hashdag'],
+        XRP: ['Ripple', 'bgarlinghouse'],
+        ADA: ['Cardano', 'IOHK_Charles'],
+        TON: ['ton_blockchain', 'DefiLlama'],
+        LDO: ['LidoFinance', 'DefiIgnas'],
+        CRV: ['CurveFinance', 'newmichwill'],
+        GMX: ['GMX_IO', 'DefiIgnas'],
+        DYDX: ['dYdX', 'AntonioMJuliano'],
+        FET: ['ASI_Alliance', 'Fetch_ai'],
+        EIGEN: ['eigenlayer', 'sreeramkannan'],
+        WLD: ['worldcoin', 'sama'],
+        BERA: ['berachain', 'smokeythebera'],
+        STRK: ['Starknet', 'EliBenSasson'],
+        ZK: ['zksync', 'the_matter_labs']
       };
 
       const RESEARCH_HANDLES = [
@@ -1308,13 +1358,14 @@
         comp: { selectedIds: ['bitcoin', 'solana', 'hyperliquid', 'pepe'], timeframe: 30, mode: 'return' },
         seriesCache: {},
         // X Research
-        research: { selectedCoin: 'HYPE', results: [] },
+        research: { selectedCoin: 'HYPE', selectedCoinName: 'Hyperliquid', selectedCoinId: 'hyperliquid', handleCache: {}, handleLoading: false, results: [] },
         // Persistent user data
         watchlist: (saved && Array.isArray(saved.watchlist)) ? saved.watchlist : ['bitcoin', 'solana', 'hyperliquid', 'pepe'],
         notes: (saved && Array.isArray(saved.notes)) ? saved.notes : DEFAULT_NOTES,
         checklist: (saved && Array.isArray(saved.checklist)) ? saved.checklist : DEFAULT_CHECKLIST,
         customUnlocks: (saved && Array.isArray(saved.customUnlocks)) ? saved.customUnlocks : [],
-        savedArticles: (saved && Array.isArray(saved.savedArticles)) ? saved.savedArticles : []
+        savedArticles: (saved && Array.isArray(saved.savedArticles)) ? saved.savedArticles : [],
+        recentResearchCoins: (saved && Array.isArray(saved.recentResearchCoins)) ? saved.recentResearchCoins : []
       };
 
       function persistUserState() {
@@ -1325,7 +1376,8 @@
             notes: state.notes,
             checklist: state.checklist,
             customUnlocks: state.customUnlocks,
-            savedArticles: state.savedArticles
+            savedArticles: state.savedArticles,
+            recentResearchCoins: state.recentResearchCoins
           }));
         } catch (e) {}
         updateWatchlistBadge();
@@ -3066,27 +3118,278 @@
         renderXResults();
       }
 
+      async function fetchCoinOfficialTwitter(sym, cgId) {
+        const key = (cgId || sym || '').toLowerCase();
+        if (!key || state.research.handleCache[key] !== undefined) return;
+        state.research.handleLoading = true;
+        if (state.activeTab === 'research' && state.resSub === 'xfeed') renderXFeed();
+        try {
+          let targetId = cgId;
+          if (!targetId) {
+            const sr = await fetchJson(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(sym)}`, 4500);
+            const list = Array.isArray(sr?.coins) ? sr.coins : [];
+            const exact = list.find((c) => String(c.symbol || '').toUpperCase() === sym.toUpperCase()) || list[0];
+            if (exact?.id) {
+              targetId = exact.id;
+              if (state.research.selectedCoin === sym && (!state.research.selectedCoinName || state.research.selectedCoinName.toUpperCase() === sym.toUpperCase())) {
+                state.research.selectedCoinName = exact.name || state.research.selectedCoinName;
+                state.research.selectedCoinId = exact.id;
+              }
+            }
+          }
+          if (targetId) {
+            const detail = await fetchJson(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(targetId)}?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false`, 4500);
+            const tw = String(detail?.links?.twitter_screen_name || '').replace(/^@/, '').trim();
+            state.research.handleCache[key] = tw ? [tw] : [];
+            if (tw && state.research.selectedCoin === sym) {
+              const hi = document.getElementById('fxHandleInput');
+              if (hi) hi.value = tw;
+            }
+          } else {
+            state.research.handleCache[key] = [];
+          }
+        } catch (e) {
+          state.research.handleCache[key] = [];
+        } finally {
+          state.research.handleLoading = false;
+          if (state.activeTab === 'research' && state.resSub === 'xfeed') renderXFeed();
+        }
+      }
+
+      function selectResearchCoin({ symbol, name, id } = {}) {
+        const rawSym = String(symbol || '').replace(/^\$/, '').trim();
+        if (!rawSym) return;
+        const sym = /^[a-zA-Z0-9._-]+$/.test(rawSym) ? rawSym.toUpperCase() : rawSym;
+        const matched = state.coins.find((c) => (id && c.id === id) || c.symbol.toUpperCase() === sym.toUpperCase() || c.name.toLowerCase() === rawSym.toLowerCase());
+        const finalSym = matched ? matched.symbol : sym;
+        const finalName = (name && String(name).trim()) || matched?.name || '';
+        const finalId = id || matched?.id || '';
+
+        state.research.selectedCoin = finalSym;
+        state.research.selectedCoinName = finalName;
+        state.research.selectedCoinId = finalId;
+
+        if (!QUICK_RESEARCH_COINS.includes(finalSym)) {
+          state.recentResearchCoins = [
+            { symbol: finalSym, name: finalName, id: finalId },
+            ...state.recentResearchCoins.filter((x) => x.symbol !== finalSym)
+          ].slice(0, 6);
+          persistUserState();
+        }
+
+        const coinInput = document.getElementById('fxCoinInput');
+        if (coinInput) {
+          coinInput.value = (finalName && finalName.toUpperCase() !== finalSym.toUpperCase()) ? `${finalSym} (${finalName})` : finalSym;
+        }
+        const dd = document.getElementById('fxCoinDropdown');
+        if (dd) dd.classList.add('hidden');
+
+        const knownHandles = COIN_HANDLE_MAP[finalSym] || state.research.handleCache[(finalId || finalSym).toLowerCase()] || [];
+        const hi = document.getElementById('fxHandleInput');
+        if (hi) hi.value = knownHandles[0] || '';
+
+        renderXFeed();
+
+        if (!COIN_HANDLE_MAP[finalSym] && state.research.handleCache[(finalId || finalSym).toLowerCase()] === undefined) {
+          fetchCoinOfficialTwitter(finalSym, finalId);
+        }
+      }
+
+      function applyResearchCoinInput() {
+        const input = document.getElementById('fxCoinInput');
+        const raw = (input?.value || '').trim();
+        if (!raw) return;
+        // Handle formatted display "TAO (Bittensor)"
+        const parenMatch = raw.match(/^([^\s(]+)\s*\(([^)]+)\)$/);
+        if (parenMatch) {
+          selectResearchCoin({ symbol: parenMatch[1], name: parenMatch[2] });
+          return;
+        }
+        const q = raw.replace(/^\$/, '').toLowerCase();
+        const exact = state.coins.find((c) => c.symbol.toLowerCase() === q || c.name.toLowerCase() === q)
+          || state.coins.find((c) => c.symbol.toLowerCase().startsWith(q) || c.name.toLowerCase().includes(q));
+        if (exact) {
+          selectResearchCoin({ symbol: exact.symbol, name: exact.name, id: exact.id });
+          return;
+        }
+        const futExact = state.futures.list.find((f) => f.symbol.toLowerCase() === q || f.symbol.replace(/^k/, '').toLowerCase() === q);
+        if (futExact) {
+          selectResearchCoin({ symbol: futExact.symbol.replace(/^k/, ''), name: '' });
+          return;
+        }
+        selectResearchCoin({ symbol: raw, name: '' });
+      }
+
+      function bindFxCoinSearch() {
+        const input = document.getElementById('fxCoinInput');
+        const dd = document.getElementById('fxCoinDropdown');
+        if (!input || !dd) return;
+        let timer = null;
+        let reqSeq = 0;
+
+        function buildLocalMatches(q) {
+          const seen = new Set();
+          const out = [];
+          const pushItem = (item) => {
+            const k = `${item.symbol.toUpperCase()}|${(item.id || item.name || '').toLowerCase()}`;
+            if (seen.has(k)) return;
+            seen.add(k);
+            out.push(item);
+          };
+          // 1) Loaded CoinGecko coins (symbol + full name)
+          state.coins.forEach((c) => {
+            const sL = c.symbol.toLowerCase(), nL = c.name.toLowerCase();
+            if (sL.includes(q) || nL.includes(q)) {
+              const score = sL === q ? 0 : (nL === q ? 1 : (sL.startsWith(q) ? 2 : (nL.startsWith(q) ? 3 : 4)));
+              pushItem({ symbol: c.symbol, name: c.name, id: c.id, rank: c.rank, source: '시총 상위', score });
+            }
+          });
+          // 2) Hyperliquid perps (great for fresh memes & perps)
+          state.futures.list.forEach((f) => {
+            const sym = f.symbol.replace(/^k/, '');
+            if (sym.toLowerCase().includes(q) || f.symbol.toLowerCase().includes(q)) {
+              if (!out.some((x) => x.symbol.toUpperCase() === sym.toUpperCase())) {
+                pushItem({ symbol: sym, name: f.isMeme ? 'Hyperliquid 밈 선물' : 'Hyperliquid 선물', id: '', rank: null, source: '선물', score: 5 });
+              }
+            }
+          });
+          // 3) Curated COIN_HANDLE_MAP keys
+          Object.keys(COIN_HANDLE_MAP).forEach((sym) => {
+            if (sym.toLowerCase().includes(q) && !out.some((x) => x.symbol.toUpperCase() === sym.toUpperCase())) {
+              pushItem({ symbol: sym, name: `@${COIN_HANDLE_MAP[sym][0]}`, id: '', rank: null, source: '추천', score: 6 });
+            }
+          });
+          out.sort((a, b) => a.score - b.score || (a.rank || 9999) - (b.rank || 9999));
+          return out.slice(0, 8);
+        }
+
+        function renderDropdown(raw, items, loadingRemote) {
+          const rowsHtml = items.map((it) => `
+            <button type="button" data-fxc-sym="${escapeHtml(it.symbol)}" data-fxc-name="${escapeHtml(it.name || '')}" data-fxc-id="${escapeHtml(it.id || '')}"
+              class="w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 table-row-hover border-b border-[var(--card-border)]">
+              <div class="min-w-0 truncate">
+                <span class="font-semibold">${escapeHtml(it.symbol)}</span>
+                ${it.name ? `<span class="text-[var(--muted-foreground)] ml-1.5">${escapeHtml(it.name)}</span>` : ''}
+              </div>
+              <span class="text-[var(--muted-foreground)] tabular shrink-0">${it.rank ? `#${it.rank}` : escapeHtml(it.source || '')}</span>
+            </button>
+          `).join('');
+          const loadingHtml = loadingRemote ? `<div class="px-3 py-1.5 text-xs text-[var(--muted-foreground)] border-b border-[var(--card-border)]">전체 코인 DB에서 추가 검색 중...</div>` : '';
+          const directHtml = `
+            <button type="button" data-fxc-direct="1" class="w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 table-row-hover text-[var(--link)] font-medium">
+              <span>"${escapeHtml(raw)}" 직접 적용해 X 검색하기</span>
+              <span class="text-[var(--muted-foreground)]">Enter ↵</span>
+            </button>
+          `;
+          dd.innerHTML = rowsHtml + loadingHtml + directHtml;
+          dd.querySelectorAll('[data-fxc-sym]').forEach((b) => {
+            b.onclick = () => selectResearchCoin({ symbol: b.dataset.fxcSym, name: b.dataset.fxcName, id: b.dataset.fxcId });
+          });
+          const directBtn = dd.querySelector('[data-fxc-direct]');
+          if (directBtn) directBtn.onclick = () => selectResearchCoin({ symbol: raw, name: '' });
+          dd.classList.remove('hidden');
+        }
+
+        input.addEventListener('input', () => {
+          const raw = input.value.trim();
+          const q = raw.replace(/^\$/, '').toLowerCase();
+          clearTimeout(timer);
+          if (!q) { dd.classList.add('hidden'); return; }
+          const local = buildLocalMatches(q);
+          const needRemote = q.length >= 2 && local.length < 6;
+          renderDropdown(raw, local, needRemote);
+          if (needRemote) {
+            const seq = ++reqSeq;
+            timer = setTimeout(async () => {
+              try {
+                const res = await fetchJson(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(q)}`, 4500);
+                if (seq !== reqSeq || !input.value.trim()) return;
+                const remote = (Array.isArray(res?.coins) ? res.coins : []).slice(0, 8).map((c) => ({
+                  symbol: String(c.symbol || '').toUpperCase(),
+                  name: c.name || '',
+                  id: c.id || '',
+                  rank: c.market_cap_rank || null,
+                  source: 'CoinGecko'
+                }));
+                const merged = [...local];
+                remote.forEach((r) => {
+                  if (!merged.some((x) => (r.id && x.id === r.id) || (x.symbol.toUpperCase() === r.symbol && x.name.toLowerCase() === r.name.toLowerCase()))) {
+                    merged.push(r);
+                  }
+                });
+                renderDropdown(input.value.trim(), merged.slice(0, 10), false);
+              } catch (e) {
+                if (seq === reqSeq) renderDropdown(input.value.trim(), local, false);
+              }
+            }, 320);
+          }
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); applyResearchCoinInput(); }
+        });
+        document.addEventListener('click', (e) => {
+          if (!input.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden');
+        });
+      }
+
       function renderXFeed() {
-        document.getElementById('researchCoinChips').innerHTML = Object.keys(COIN_HANDLE_MAP).map((sym) =>
-          `<button type="button" data-res-coin="${escapeHtml(sym)}" class="${state.research.selectedCoin === sym ? 'chip-active' : 'chip-idle'} px-2.5 py-1 rounded-full border text-xs font-semibold">${escapeHtml(sym)}</button>`
+        const sym = state.research.selectedCoin;
+        const coinName = state.research.selectedCoinName || '';
+        const chipHtml = QUICK_RESEARCH_COINS.map((s) =>
+          `<button type="button" data-res-coin="${escapeHtml(s)}" class="${sym === s ? 'chip-active' : 'chip-idle'} px-2.5 py-1 rounded-full border text-xs font-semibold">${escapeHtml(s)}</button>`
         ).join('');
+        const customHtml = state.recentResearchCoins.map((c) => {
+          const active = sym === c.symbol;
+          const label = (c.name && c.name.toUpperCase() !== c.symbol.toUpperCase()) ? `${c.symbol} · ${c.name}` : c.symbol;
+          return `<span class="inline-flex items-center rounded-full border text-xs font-semibold ${active ? 'chip-active' : 'chip-idle'}">
+            <button type="button" data-res-custom="${escapeHtml(c.symbol)}" data-res-name="${escapeHtml(c.name || '')}" data-res-id="${escapeHtml(c.id || '')}" class="pl-2.5 pr-1.5 py-1">${escapeHtml(label)}</button>
+            <button type="button" data-del-custom="${escapeHtml(c.symbol)}" title="최근 검색 제거" class="pr-2 pl-0.5 py-1 opacity-70 hover:opacity-100">×</button>
+          </span>`;
+        }).join('');
+        document.getElementById('researchCoinChips').innerHTML = chipHtml + (customHtml ? `<span class="text-xs text-[var(--muted-foreground)] mx-0.5">|</span>${customHtml}` : '');
+
         document.querySelectorAll('[data-res-coin]').forEach((b) => {
-          b.onclick = () => {
-            state.research.selectedCoin = b.dataset.resCoin;
-            const hs = COIN_HANDLE_MAP[b.dataset.resCoin];
-            if (hs?.[0]) document.getElementById('fxHandleInput').value = hs[0];
-            renderXFeed();
+          b.onclick = () => selectResearchCoin({ symbol: b.dataset.resCoin });
+        });
+        document.querySelectorAll('[data-res-custom]').forEach((b) => {
+          b.onclick = () => selectResearchCoin({ symbol: b.dataset.resCustom, name: b.dataset.resName, id: b.dataset.resId });
+        });
+        document.querySelectorAll('[data-del-custom]').forEach((b) => {
+          b.onclick = (e) => {
+            e.stopPropagation();
+            const target = b.dataset.delCustom;
+            state.recentResearchCoins = state.recentResearchCoins.filter((x) => x.symbol !== target);
+            persistUserState();
+            if (state.research.selectedCoin === target) selectResearchCoin({ symbol: 'HYPE' });
+            else renderXFeed();
           };
         });
-        const sym = state.research.selectedCoin;
-        const hs = COIN_HANDLE_MAP[sym] || [];
-        const qEn = encodeURIComponent(`(${sym} OR $${sym}) (thread OR thesis OR setup OR research) min_faves:30`);
-        const qKo = encodeURIComponent(`${sym} (분석 OR 차트 OR 관점 OR 리서치)`);
+
+        const cacheKey = (state.research.selectedCoinId || sym).toLowerCase();
+        const hs = COIN_HANDLE_MAP[sym] || state.research.handleCache[cacheKey] || [];
+        const hasDistinctName = coinName && coinName.toUpperCase() !== sym.toUpperCase() && !coinName.startsWith('@') && !coinName.startsWith('Hyperliquid ');
+        const isAsciiTicker = /^[a-zA-Z0-9._-]+$/.test(sym);
+        const termExpr = hasDistinctName
+          ? (isAsciiTicker ? `($${sym} OR ${sym} OR "${coinName}")` : `("${sym}" OR "${coinName}")`)
+          : (isAsciiTicker ? `($${sym} OR ${sym})` : `"${sym}"`);
+        const displayLabel = hasDistinctName ? `${sym} (${coinName})` : sym;
+
+        const qEn = encodeURIComponent(`${termExpr} (thread OR thesis OR setup OR research) min_faves:20`);
+        const qKo = encodeURIComponent(`${termExpr} (분석 OR 차트 OR 관점 OR 리서치)`);
+        const qLive = encodeURIComponent(`${termExpr} min_faves:5`);
+        const qCat = encodeURIComponent(`${termExpr} (whale OR unlock OR catalyst OR accumulation)`);
+
+        const handlePart = hs.length
+          ? `<span class="text-[var(--muted-foreground)] ml-auto">관련 계정: ${hs.map((h) => `<button type="button" data-q-handle="${escapeHtml(h)}" class="text-[var(--link)] hover:underline ml-1">@${escapeHtml(h)}</button>`).join('')}</span>`
+          : (state.research.handleLoading ? `<span class="text-[var(--muted-foreground)] ml-auto">공식 X 계정 조회 중...</span>` : '');
+
         document.getElementById('fxQuickLinks').innerHTML = `
-          <span class="text-[var(--muted-foreground)] font-medium">${escapeHtml(sym)} X 바로 검색:</span>
+          <span class="text-[var(--muted-foreground)] font-medium">${escapeHtml(displayLabel)} X 바로 검색:</span>
           <a href="https://x.com/search?q=${qEn}&f=top" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:underline">글로벌 스레드·관점 ↗</a>
           <a href="https://x.com/search?q=${qKo}&f=top" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:underline">한국어 분석글 ↗</a>
-          ${hs.length ? `<span class="text-[var(--muted-foreground)] ml-auto">관련 계정: ${hs.map((h) => `<button type="button" data-q-handle="${escapeHtml(h)}" class="text-[var(--link)] hover:underline ml-1">@${escapeHtml(h)}</button>`).join('')}</span>` : ''}
+          <a href="https://x.com/search?q=${qLive}&f=live" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:underline">최신 실시간 트윗 ↗</a>
+          <a href="https://x.com/search?q=${qCat}&f=top" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:underline">고래·촉매제 ↗</a>
+          ${handlePart}
         `;
         document.querySelectorAll('[data-q-handle]').forEach((b) => { b.onclick = () => fetchFxHandle(b.dataset.qHandle); });
 
@@ -3297,10 +3600,10 @@
           closeDrawer(); switchTab('futures');
         };
         document.getElementById('drawerResearchBtn').onclick = () => {
-          state.research.selectedCoin = coin.symbol;
           state.resSub = 'xfeed';
           document.querySelectorAll('.res-sub-btn').forEach((b) => { b.classList.toggle('chip-active', b.dataset.resSub === 'xfeed'); b.classList.toggle('chip-idle', b.dataset.resSub !== 'xfeed'); });
           closeDrawer(); switchTab('research');
+          selectResearchCoin({ symbol: coin.symbol, name: coin.name, id: coin.id });
         };
 
         const series = await getCoinSeries(coin, 30);
@@ -3362,7 +3665,7 @@
 
         document.addEventListener('keydown', (e) => {
           if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); document.getElementById('globalSearch').focus(); }
-          else if (e.key === 'Escape') { closeDrawer(); statusPop.classList.add('hidden'); document.getElementById('narrativeSearchResults').classList.add('hidden'); }
+          else if (e.key === 'Escape') { closeDrawer(); statusPop.classList.add('hidden'); document.getElementById('narrativeSearchResults').classList.add('hidden'); document.getElementById('fxCoinDropdown').classList.add('hidden'); }
         });
         bindQuickSearch('globalSearch', 'globalSearchResults');
         bindQuickSearch('mobileSearch', 'mobileSearchResults');
@@ -3580,6 +3883,8 @@
             state.resSub = b.dataset.resSub; renderResearchHub();
           };
         });
+        bindFxCoinSearch();
+        document.getElementById('fxCoinApplyBtn').onclick = applyResearchCoinInput;
         document.getElementById('fxFetchHandleBtn').onclick = () => { const v = document.getElementById('fxHandleInput').value.trim(); if (v) fetchFxHandle(COIN_HANDLE_MAP[v.toUpperCase()]?.[0] || v); };
         document.getElementById('fxHandleInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('fxFetchHandleBtn').click(); });
         document.getElementById('fxLoadUrlBtn').onclick = () => { const v = document.getElementById('fxUrlInput').value.trim(); if (v) fetchFxUrlOrId(v); };
