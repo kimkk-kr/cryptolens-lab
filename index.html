@@ -968,8 +968,6 @@
             <span id="fxStatusPill" class="px-2 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] shrink-0">FxTwitter 준비됨</span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5" id="researchCoinChips"></div>
-
           <!-- Coin Ticker / Full-Name Search -->
           <div class="relative flex items-center gap-2">
             <div class="relative flex-1">
@@ -980,6 +978,8 @@
             </div>
             <button id="fxCoinApplyBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold hover:border-[var(--primary)] shrink-0">코인 적용</button>
           </div>
+
+          <div class="hidden flex-wrap items-center gap-1.5" id="researchCoinChips"></div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-2">
             <div class="lg:col-span-5 flex items-center gap-2">
@@ -1166,8 +1166,6 @@
         { id: 'u_xdc', symbol: 'XDC', name: 'XDC Network', date: '2027-01-01', usdM: 20.53, pctCirc: 3.72, type: 'Team', note: 'Founders & Team', source: 'DefiLlama 공개', custom: false },
         { id: 'u_sui1', symbol: 'SUI', name: 'Sui Foundation', date: '2027-01-01', usdM: 7.78, pctCirc: 0.86, type: 'Foundation', note: 'Foundation & Series', source: 'DefiLlama 공개', custom: false }
       ];
-
-      const QUICK_RESEARCH_COINS = ['BTC', 'ETH', 'SOL', 'HYPE', 'PEPE', 'DOGE', 'PUMP', 'WIF', 'AAVE', 'PENDLE', 'ENA', 'SUI', 'ONDO'];
 
       const COIN_HANDLE_MAP = {
         BTC: ['bitcoin', 'glassnode', 'BitcoinMagazine'],
@@ -3170,13 +3168,11 @@
         state.research.selectedCoinName = finalName;
         state.research.selectedCoinId = finalId;
 
-        if (!QUICK_RESEARCH_COINS.includes(finalSym)) {
-          state.recentResearchCoins = [
-            { symbol: finalSym, name: finalName, id: finalId },
-            ...state.recentResearchCoins.filter((x) => x.symbol !== finalSym)
-          ].slice(0, 6);
-          persistUserState();
-        }
+        state.recentResearchCoins = [
+          { symbol: finalSym, name: finalName, id: finalId },
+          ...state.recentResearchCoins.filter((x) => x.symbol !== finalSym)
+        ].slice(0, 6);
+        persistUserState();
 
         const coinInput = document.getElementById('fxCoinInput');
         if (coinInput) {
@@ -3336,22 +3332,24 @@
       function renderXFeed() {
         const sym = state.research.selectedCoin;
         const coinName = state.research.selectedCoinName || '';
-        const chipHtml = QUICK_RESEARCH_COINS.map((s) =>
-          `<button type="button" data-res-coin="${escapeHtml(s)}" class="${sym === s ? 'chip-active' : 'chip-idle'} px-2.5 py-1 rounded-full border text-xs font-semibold">${escapeHtml(s)}</button>`
-        ).join('');
-        const customHtml = state.recentResearchCoins.map((c) => {
-          const active = sym === c.symbol;
-          const label = (c.name && c.name.toUpperCase() !== c.symbol.toUpperCase()) ? `${c.symbol} · ${c.name}` : c.symbol;
-          return `<span class="inline-flex items-center rounded-full border text-xs font-semibold ${active ? 'chip-active' : 'chip-idle'}">
-            <button type="button" data-res-custom="${escapeHtml(c.symbol)}" data-res-name="${escapeHtml(c.name || '')}" data-res-id="${escapeHtml(c.id || '')}" class="pl-2.5 pr-1.5 py-1">${escapeHtml(label)}</button>
-            <button type="button" data-del-custom="${escapeHtml(c.symbol)}" title="최근 검색 제거" class="pr-2 pl-0.5 py-1 opacity-70 hover:opacity-100">×</button>
-          </span>`;
-        }).join('');
-        document.getElementById('researchCoinChips').innerHTML = chipHtml + (customHtml ? `<span class="text-xs text-[var(--muted-foreground)] mx-0.5">|</span>${customHtml}` : '');
+        const chipEl = document.getElementById('researchCoinChips');
+        if (state.recentResearchCoins.length) {
+          chipEl.classList.remove('hidden');
+          chipEl.classList.add('flex');
+          chipEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)] mr-0.5">최근 검색:</span>` + state.recentResearchCoins.map((c) => {
+            const active = sym === c.symbol;
+            const label = (c.name && c.name.toUpperCase() !== c.symbol.toUpperCase()) ? `${c.symbol} · ${c.name}` : c.symbol;
+            return `<span class="inline-flex items-center rounded-full border text-xs font-semibold ${active ? 'chip-active' : 'chip-idle'}">
+              <button type="button" data-res-custom="${escapeHtml(c.symbol)}" data-res-name="${escapeHtml(c.name || '')}" data-res-id="${escapeHtml(c.id || '')}" class="pl-2.5 pr-1.5 py-0.5">${escapeHtml(label)}</button>
+              <button type="button" data-del-custom="${escapeHtml(c.symbol)}" title="최근 검색 제거" class="pr-2 pl-0.5 py-0.5 opacity-70 hover:opacity-100">×</button>
+            </span>`;
+          }).join('');
+        } else {
+          chipEl.classList.add('hidden');
+          chipEl.classList.remove('flex');
+          chipEl.innerHTML = '';
+        }
 
-        document.querySelectorAll('[data-res-coin]').forEach((b) => {
-          b.onclick = () => selectResearchCoin({ symbol: b.dataset.resCoin });
-        });
         document.querySelectorAll('[data-res-custom]').forEach((b) => {
           b.onclick = () => selectResearchCoin({ symbol: b.dataset.resCustom, name: b.dataset.resName, id: b.dataset.resId });
         });
@@ -3361,8 +3359,7 @@
             const target = b.dataset.delCustom;
             state.recentResearchCoins = state.recentResearchCoins.filter((x) => x.symbol !== target);
             persistUserState();
-            if (state.research.selectedCoin === target) selectResearchCoin({ symbol: 'HYPE' });
-            else renderXFeed();
+            renderXFeed();
           };
         });
 
