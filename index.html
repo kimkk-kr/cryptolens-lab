@@ -6,66 +6,71 @@
   <title>CryptoLens Lab — 고 R:R 알트 · 선물 · 밈코인 리서치 허브</title>
   <meta name="description" content="초보자도 쉽게 이해하는 고 R:R 알트코인 발굴, Hyperliquid 실시간 선물 수급, 온체인 밈코인 레이더, 알트 레이더 & 체인 흐름, 김프·언락, X 리서치 통합 웹툴" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2'%3E%3Cpath d='M12 2L3 7v10l9 5 9-5V7l-9-5z'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    /* ARASEO-inspired Light-First Editorial Palette (Default) */
     :root {
-      color-scheme: dark;
-      --background: #0b1120;
-      --content: #111827;
-      --card: #151f32;
-      --sidebar: #0f172a;
-      --card-border: #233046;
-      --border: #2c3c58;
-      --foreground: #e5e7eb;
-      --muted-foreground: #94a3b8;
-      --placeholder: #64748b;
-      --code-foreground: #93c5fd;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --secondary: #1e293b;
-      --secondary-foreground: #e2e8f0;
-      --accent: #1d4ed8;
-      --link: #60a5fa;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #ef4444;
-      --chart-1: #3b82f6;
-      --chart-2: #10b981;
-      --chart-3: #f59e0b;
-      --chart-4: #ec4899;
-      --chart-5: #06b6d4;
-      --chart-6: #6366f1;
-    }
-    html.light {
       color-scheme: light;
-      --background: #f8fafc;
-      --content: #f1f5f9;
-      --card: #ffffff;
-      --sidebar: #f8fafc;
-      --card-border: #e2e8f0;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --placeholder: #94a3b8;
-      --code-foreground: #1d4ed8;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #0f172a;
-      --accent: #1d4ed8;
-      --link: #2563eb;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #2563eb;
-      --chart-2: #059669;
-      --chart-3: #d97706;
-      --chart-4: #db2777;
-      --chart-5: #0891b2;
-      --chart-6: #4f46e5;
+      --background: #F5F6F8;
+      --content: #EEF0F3;
+      --card: #FFFFFF;
+      --sidebar: #F5F6F8;
+      --card-border: rgba(30, 34, 41, 0.10);
+      --border: rgba(30, 34, 41, 0.14);
+      --foreground: #1E2229;
+      --muted-foreground: #666E79;
+      --placeholder: #8C95A2;
+      --code-foreground: #2F54EB;
+      --primary: #1E2229;
+      --primary-foreground: #FFFFFF;
+      --accent-dot: #E4552A;
+      --secondary: #E9ECEF;
+      --secondary-foreground: #1E2229;
+      --accent: #3B5BDB;
+      --link: #2F54EB;
+      --success: #006A3A;
+      --warning: #B45309;
+      --error: #C03A2E;
+      --chart-1: #3B5BDB;
+      --chart-2: #006A3A;
+      --chart-3: #E4552A;
+      --chart-4: #9333EA;
+      --chart-5: #0891B2;
+      --chart-6: #4F46E5;
+    }
+    /* ARASEO-inspired Warm Charcoal Dark Mode */
+    html.dark {
+      color-scheme: dark;
+      --background: #141518;
+      --content: #22242A;
+      --card: #1C1D21;
+      --sidebar: #141518;
+      --card-border: rgba(243, 239, 232, 0.09);
+      --border: rgba(243, 239, 232, 0.14);
+      --foreground: #F3EFE8;
+      --muted-foreground: #A6A39D;
+      --placeholder: #72706B;
+      --code-foreground: #93C5FD;
+      --primary: #F3EFE8;
+      --primary-foreground: #141518;
+      --accent-dot: #F26B3A;
+      --secondary: #262830;
+      --secondary-foreground: #F3EFE8;
+      --accent: #5C7CFA;
+      --link: #7BA3FF;
+      --success: #26F09C;
+      --warning: #F5B041;
+      --error: #F2675C;
+      --chart-1: #5C7CFA;
+      --chart-2: #26F09C;
+      --chart-3: #F26B3A;
+      --chart-4: #F472B6;
+      --chart-5: #22D3EE;
+      --chart-6: #818CF8;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -73,38 +78,97 @@
       padding: 0;
       background-color: var(--background);
       color: var(--foreground);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 14.5px;
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
     .tabular { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .brand-dot { color: var(--accent-dot, var(--primary)); }
     .surface-card {
       background-color: var(--card);
       border: 1px solid var(--border);
+      border-radius: 12px;
     }
     .guide-box {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-dot, var(--primary));
+      border-radius: 10px;
+    }
+    .macro-strip {
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .macro-item + .macro-item {
+      border-left: 1px solid var(--card-border);
+    }
+    .sig-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
       background-color: var(--content);
-      border: 1px solid var(--card-border);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .editorial-foot {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+      padding-top: 10px;
+      border-top: 1px dashed var(--card-border);
+    }
+    /* Crisp araseo-style table readability */
+    table { border-collapse: collapse; }
+    table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    table tbody tr {
+      border-top: 1px dashed var(--card-border) !important;
+      transition: background-color 0.12s ease;
+    }
+    table tbody tr:first-child { border-top: none !important; }
+    table tbody td {
+      font-size: 13px;
+      padding-top: 11px;
+      padding-bottom: 11px;
     }
     .table-row-hover:hover { background-color: var(--content); }
     .tab-btn {
       position: relative;
       transition: color 0.15s ease, background-color 0.15s ease;
+      font-weight: 500;
     }
+    .tab-btn:hover { color: var(--foreground); }
     .tab-btn.active {
       color: var(--foreground);
-      font-weight: 600;
+      font-weight: 700;
     }
     .tab-btn.active::after {
       content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
+      left: 12px;
+      right: 12px;
       bottom: -1px;
-      height: 2px;
-      background-color: var(--primary);
+      height: 2.5px;
+      background-color: var(--accent-dot, var(--primary));
       border-radius: 2px 2px 0 0;
     }
     .sort-th {
@@ -114,19 +178,22 @@
       transition: color 0.15s ease;
     }
     .sort-th:hover { color: var(--foreground); }
+    /* Monochrome high-contrast active chips (araseo style) */
     .chip-active {
-      background-color: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      background-color: var(--foreground);
+      color: var(--background);
+      border-color: var(--foreground);
+      font-weight: 600;
     }
     .chip-idle {
-      background-color: var(--content);
+      background-color: var(--card);
       color: var(--muted-foreground);
       border-color: var(--border);
     }
     .chip-idle:hover {
       color: var(--foreground);
       border-color: var(--muted-foreground);
+      background-color: var(--content);
     }
     .help-tip {
       display: inline-flex;
@@ -137,7 +204,7 @@
       border-radius: 9999px;
       border: 1px solid var(--border);
       color: var(--muted-foreground);
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1;
       cursor: help;
       vertical-align: middle;
@@ -150,10 +217,10 @@
       background-color: var(--card);
       border: 1px solid var(--border);
       color: var(--foreground);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 8px 11px;
       font-size: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
       max-width: 280px;
       transition: opacity 0.1s ease;
     }
@@ -161,7 +228,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background-color: rgba(0, 0, 0, 0.48);
+      background-color: rgba(15, 18, 25, 0.42);
       backdrop-filter: blur(2px);
     }
     .drawer-panel {
@@ -170,20 +237,20 @@
       right: 0;
       bottom: 0;
       z-index: 51;
-      width: min(100vw, 540px);
+      width: min(100vw, 560px);
       background-color: var(--background);
       border-left: 1px solid var(--border);
       overflow-y: auto;
     }
     input, select, textarea {
-      background-color: var(--content);
+      background-color: var(--card);
       color: var(--foreground);
       border: 1px solid var(--border);
     }
     input::placeholder, textarea::placeholder { color: var(--placeholder); }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--foreground);
     }
     .fade-in { animation: fadeIn 0.16s ease-out; }
     @keyframes fadeIn {
@@ -194,8 +261,8 @@
   <script>
     (function(){
       try {
-        if (localStorage.getItem('cryptolens_theme') === 'light') {
-          document.documentElement.classList.add('light');
+        if (localStorage.getItem('cryptolens_theme_v2') === 'dark') {
+          document.documentElement.classList.add('dark');
         }
       } catch (e) {}
     })();
@@ -203,46 +270,41 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] min-h-full">
 
-  <!-- Sticky Global Header -->
-  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5">
-      <div class="flex items-center justify-between gap-2 h-14">
-        <!-- Brand -->
-        <div class="flex items-center gap-2.5 min-w-0 shrink-0">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--primary); color: var(--primary-foreground);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/>
-            </svg>
-          </div>
+  <!-- Sticky Global Header (ARASEO Editorial Style) -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+      <div class="flex items-center justify-between gap-3 h-15 py-2.5">
+        <!-- Brand Wordmark -->
+        <div class="flex items-center gap-3 min-w-0 shrink-0">
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">CryptoLens Lab</h1>
-            <p class="hidden sm:block text-xs text-[var(--muted-foreground)] leading-tight truncate">고 R:R 알트 · 선물 수급 · 밈코인 트레이딩 워크벤치</p>
+            <h1 class="text-lg sm:text-xl font-extrabold leading-none tracking-tight">CryptoLens<span class="brand-dot">.</span></h1>
+            <p class="hidden lg:block text-[11.5px] text-[var(--muted-foreground)] mt-0.5 leading-tight">고 R:R 알트 · 선물 수급 · 밈코인 리서치</p>
           </div>
         </div>
 
         <!-- Quick Search (Desktop) -->
-        <div class="hidden md:flex items-center relative flex-1 max-w-xs mx-4">
-          <svg class="w-4 h-4 absolute left-2.5 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="globalSearch" type="text" placeholder="코인·선물·프로토콜 검색 (단축키 /)" autocomplete="off" class="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs" />
-          <div id="globalSearchResults" class="hidden absolute left-0 right-0 top-full mt-1 surface-card rounded-lg overflow-hidden z-40 max-h-80 overflow-y-auto shadow-lg"></div>
+        <div class="hidden md:flex items-center relative flex-1 max-w-sm mx-4">
+          <svg class="w-4 h-4 absolute left-3 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="globalSearch" type="text" placeholder="코인·선물·프로토콜 검색 (단축키 /)" autocomplete="off" class="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs" />
+          <div id="globalSearchResults" class="hidden absolute left-0 right-0 top-full mt-1.5 surface-card rounded-xl overflow-hidden z-40 max-h-80 overflow-y-auto shadow-lg"></div>
         </div>
 
         <!-- Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Beginner Guide Global Toggle -->
           <button id="guideToggleBtn" type="button" title="초보용 쉬운 설명글 켜기/끄기"
-            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)] transition-colors whitespace-nowrap">
             📖 가이드 ON
           </button>
 
           <!-- Data Source Status -->
           <div class="relative">
-            <button id="statusBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--muted-foreground)] transition-colors whitespace-nowrap">
+            <button id="statusBtn" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)] transition-colors whitespace-nowrap">
               <span id="statusDot" class="w-2 h-2 rounded-full" style="background-color: var(--warning);"></span>
               <span id="statusLabel" class="hidden sm:inline">연결 중...</span>
               <span id="statusLabelShort" class="sm:hidden">상태</span>
             </button>
-            <div id="statusPopover" class="hidden absolute right-0 top-full mt-1.5 w-80 surface-card rounded-xl p-3 z-40 shadow-xl">
+            <div id="statusPopover" class="hidden absolute right-0 top-full mt-1.5 w-80 surface-card rounded-xl p-3.5 z-40 shadow-xl">
               <div class="flex items-center justify-between pb-2 mb-2 border-b border-[var(--card-border)]">
                 <span class="text-xs font-semibold">실시간 데이터 연결 현황</span>
                 <span id="lastUpdatedText" class="text-xs text-[var(--muted-foreground)] tabular">--:--:--</span>
@@ -255,20 +317,20 @@
           </div>
 
           <!-- Theme Toggle -->
-          <button id="themeToggle" type="button" title="다크 / 라이트 테마 전환"
-            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--muted-foreground)] transition-colors">
-            ☀️ 라이트
+          <button id="themeToggle" type="button" title="라이트 / 다크 테마 전환"
+            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)] transition-colors whitespace-nowrap">
+            🌙 다크
           </button>
 
           <!-- Currency Toggle -->
           <button id="currencyToggle" type="button" title="통화 전환 (USD / KRW)"
-            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold tabular hover:border-[var(--muted-foreground)] transition-colors">
+            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold tabular hover:bg-[var(--content)] transition-colors">
             USD
           </button>
 
           <!-- Refresh -->
           <button id="refreshBtn" type="button" title="실시간 데이터 새로고침"
-            class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--muted-foreground)] transition-colors">
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)] transition-colors">
             <svg id="refreshIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             <span class="hidden sm:inline">새로고침</span>
           </button>
@@ -276,7 +338,7 @@
       </div>
 
       <!-- Streamlined 6-Tab Navigation -->
-      <nav aria-label="메인 탭" class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap -mb-px">
+      <nav aria-label="메인 탭" class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap -mb-px">
         <button data-tab="overview" class="tab-btn active px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
           🎯 고 R:R 알트 발굴
         </button>
@@ -287,7 +349,7 @@
           🐸 밈코인 레이더
         </button>
         <button data-tab="radar" class="tab-btn px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
-          📡 알트 레이더 &amp; 체인흐름
+          📡 알트 레이더 &amp; 자금흐름
         </button>
         <button data-tab="tools" class="tab-btn px-3 py-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] flex items-center gap-1.5 shrink-0">
           🇰🇷 김프 · 언락 · 차트
@@ -300,18 +362,32 @@
     </div>
   </header>
 
-  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+  <!-- Always-Visible Top Macro & Tether Kimchi Strip (ARASEO Style) -->
+  <div class="macro-strip">
+    <div id="macroStrip" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-2 flex items-center gap-0 overflow-x-auto no-scrollbar text-xs whitespace-nowrap">
+      <span class="text-[var(--muted-foreground)]">실시간 테더 김프 · 환율 · 스테이블 자금 흐름 불러오는 중...</span>
+    </div>
+  </div>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 space-y-6">
     <!-- Mobile Search -->
     <div class="md:hidden relative">
-      <svg class="w-4 h-4 absolute left-2.5 top-2.5 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-      <input id="mobileSearch" type="text" placeholder="코인·선물 빠른 검색..." autocomplete="off" class="w-full pl-8 pr-3 py-2 rounded-lg text-xs" />
-      <div id="mobileSearchResults" class="hidden absolute left-0 right-0 top-full mt-1 surface-card rounded-lg overflow-hidden z-40 max-h-72 overflow-y-auto shadow-lg"></div>
+      <svg class="w-4 h-4 absolute left-3 top-2.5 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="mobileSearch" type="text" placeholder="코인·선물 빠른 검색..." autocomplete="off" class="w-full pl-9 pr-3 py-2 rounded-lg text-xs" />
+      <div id="mobileSearchResults" class="hidden absolute left-0 right-0 top-full mt-1.5 surface-card rounded-xl overflow-hidden z-40 max-h-72 overflow-y-auto shadow-lg"></div>
     </div>
 
     <!-- ============================================================ -->
     <!-- TAB 1: HIGH R:R ALTCOIN DISCOVERY                            -->
     <!-- ============================================================ -->
-    <section id="tab-overview" class="space-y-4 fade-in">
+    <section id="tab-overview" class="space-y-5 fade-in">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <h2 class="section-title">고 R:R 알트 발굴</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">시총 상위 250종목 · 섹터 순환매 · 손익비 점수 한눈에</span>
+        </div>
+        <span id="overviewTimeHint" class="text-xs text-[var(--muted-foreground)] tabular">실시간 기준</span>
+      </div>
       <!-- Beginner Guide Banner -->
       <div class="beginner-guide guide-box rounded-xl p-3.5 text-xs leading-relaxed space-y-1.5">
         <div class="font-semibold text-[var(--foreground)]">📖 초보 가이드 — 손익비(R:R) 높은 알트코인은 어떻게 찾나요?</div>
@@ -551,6 +627,40 @@
         </div>
       </div>
 
+      <!-- Global Futures Exchanges Overview (CoinGecko Derivatives Live, ARASEO style) -->
+      <div class="surface-card rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold tracking-tight">글로벌 선물 거래소 한눈에 (OI · 24h 거래량)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">전 세계 주요 선물 거래소(CEX + Hyperliquid 등 DEX)의 미결제약정과 거래량 점유율을 비교합니다.</p>
+          </div>
+          <span id="derivExStatus" class="sig-pill">실시간 로딩 중</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 min-w-0">
+            <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">상위 10개 거래소 미결제약정(OI) 비교</div>
+            <div class="relative w-full h-[250px]"><canvas id="derivExCanvas" class="w-full h-full block"></canvas></div>
+          </div>
+          <div class="lg:col-span-6 min-w-0 overflow-x-auto max-h-[280px] overflow-y-auto">
+            <table class="w-full text-xs text-left min-w-[420px]">
+              <thead class="bg-[var(--content)] text-[var(--muted-foreground)] sticky top-0">
+                <tr>
+                  <th class="px-2.5 w-10">#</th>
+                  <th class="px-2">거래소</th>
+                  <th class="px-2 text-right">미결제약정(OI)</th>
+                  <th class="px-2 text-right">24h 선물 거래량</th>
+                  <th class="px-2.5 text-right">OI 점유율</th>
+                </tr>
+              </thead>
+              <tbody id="derivExTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="editorial-foot">
+          💡 <strong>읽는 법</strong>: 미결제약정(OI)이 높을수록 실제 레버리지 자금이 많이 쌓인 거래소예요. 탈중앙 퍼프 DEX인 <strong>Hyperliquid</strong>의 OI 점유율이 올라갈수록 온체인 파생 자금이 커지고 있다는 신호예요.
+        </div>
+      </div>
+
       <!-- Binance Whale vs Retail L/S Ratio + Taker Ratio (Bonus when reachable) -->
       <div class="surface-card rounded-xl p-3.5 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -765,6 +875,36 @@
           </table>
         </div>
       </div>
+
+      <!-- Stablecoin Fund Flows (DefiLlama Live, ARASEO style) -->
+      <div class="surface-card rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold tracking-tight">스테이블코인 자금 흐름 (시장 신규 현금 유입)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">USDT·USDC·USDe 등 주요 스테이블코인 시총 증감으로 크립토 시장에 새 돈이 들어오는지 빠지는지 확인합니다.</p>
+          </div>
+          <span id="stableFlowStatus" class="sig-pill">DefiLlama 실시간</span>
+        </div>
+        <div id="stableFlowKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left min-w-[600px]">
+            <thead class="bg-[var(--content)] text-[var(--muted-foreground)]">
+              <tr>
+                <th class="px-3">스테이블코인</th>
+                <th class="px-2 text-right">총 유통량(시총)</th>
+                <th class="px-2 text-right">1일 순유입</th>
+                <th class="px-2 text-right">7일 순유입</th>
+                <th class="px-2 text-right">30일 순유입</th>
+                <th class="px-3 text-right">점유율</th>
+              </tr>
+            </thead>
+            <tbody id="stableFlowTbody"></tbody>
+          </table>
+        </div>
+        <div class="editorial-foot">
+          💡 <strong>읽는 법</strong>: 스테이블코인은 코인을 사기 위한 <strong>대기 현금(총알)</strong>이에요. 7일·30일 순유입이 <strong>+ 플러스</strong>로 늘어나면 알트·밈코인 매수 여력이 커지는 구간이고, 마이너스로 빠지면 보수적 대응이 유리해요.
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================ -->
@@ -840,7 +980,8 @@
               <button data-unlock-view="calendar" class="unlock-view-btn chip-active px-2.5 py-1 rounded text-xs">예정 언락</button>
               <button data-unlock-view="fdv" class="unlock-view-btn px-2.5 py-1 rounded text-xs text-[var(--muted-foreground)]">FDV·유통률 (실시간)</button>
             </div>
-            <button id="toggleAddUnlockBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">+ 일정 추가</button>
+            <button id="exportUnlockIcsBtn" type="button" title="예정 언락 일정을 구글/애플 캘린더(.ics)로 내보내기" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">📅 .ics 내보내기</button>
+            <button id="toggleAddUnlockBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:bg-[var(--content)]">+ 일정 추가</button>
           </div>
         </div>
 
@@ -1155,7 +1296,7 @@
       ]);
 
       const UPBIT_SYMBOLS = [
-        'BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'PEPE', 'SHIB', 'BONK', 'PENGU', 'TRUMP',
+        'USDT', 'BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'PEPE', 'SHIB', 'BONK', 'PENGU', 'TRUMP',
         'ADA', 'TRX', 'AVAX', 'LINK', 'SUI', 'AAVE', 'UNI', 'ARB', 'OP', 'NEAR',
         'APT', 'SEI', 'ENA', 'PENDLE', 'ONDO', 'JUP', 'INJ', 'BCH', 'XLM', 'HBAR'
       ];
@@ -1349,8 +1490,11 @@
         // Alt Radar & Chain Flow
         radar: { period: '24h', search: '', onlyBeatBtc: false, mcapTier: 'ALL', sortBy: 'excess', sortDir: 'desc' },
         chainFlow: { period: '1d', sortBy: 'tvl', onlyRising: false, list: [], tvlHydrated: false, loadingTvl: false },
-        // Kimchi & Unlocks & Compare
+        // Kimchi & Unlocks & Compare & Macro Flows
         kimchiList: [],
+        tether: { upbitKrw: null, bithumbKrw: null, upbitKp: null, bithumbKp: null },
+        stableFlow: { totalUsd: 0, d1: 0, d7: 0, d30: 0, list: [], live: false },
+        derivExchanges: { list: [], live: false },
         kimchi: { search: '', sortBy: 'upbitKp', sortDir: 'desc', chartEx: 'upbit' },
         unlock: { view: 'calendar', days: 'all' },
         comp: { selectedIds: ['bitcoin', 'solana', 'hyperliquid', 'pepe'], timeframe: 30, mode: 'return' },
@@ -1673,6 +1817,7 @@
           rank: c.market_cap_rank || null,
           symbol: sym,
           name: c.name,
+          image: c.image || '',
           price: c.current_price || 0,
           change1h: c.price_change_percentage_1h_in_currency ?? 0,
           change24h: c.price_change_percentage_24h_in_currency ?? c.price_change_percentage_24h ?? 0,
@@ -1860,8 +2005,18 @@
           state.sources.kimchi = { label: 'Upbit · Bithumb (김프)', status: 'fallback', detail: '연결 제한' };
           return;
         }
+        // Live Tether (USDT) Kimchi Premium (KRW-USDT vs USD/KRW FX)
+        const upUsdt = upMap.get('USDT'), btUsdt = btMap.get('USDT');
+        state.tether = {
+          upbitKrw: upUsdt ? upUsdt.price : null,
+          bithumbKrw: btUsdt ? btUsdt.price : null,
+          upbitKp: upUsdt && fx > 0 ? ((upUsdt.price / fx) - 1) * 100 : null,
+          bithumbKp: btUsdt && fx > 0 ? ((btUsdt.price / fx) - 1) * 100 : null
+        };
+
         const rows = [];
         for (const sym of UPBIT_SYMBOLS) {
+          if (sym === 'USDT') continue;
           const coin = state.coins.find((c) => c.symbol === sym);
           if (!coin || !coin.price) continue;
           const up = upMap.get(sym), bt = btMap.get(sym);
@@ -1881,13 +2036,67 @@
         state.kimchiList = rows;
         if (!upOk && btOk) {
           state.kimchi.chartEx = 'bithumb';
-          document.querySelectorAll('.kimchi-ex-btn').forEach((x) => {
-            const active = x.dataset.kex === 'bithumb';
+          document.querySelectorAll('.kp-ex-btn').forEach((x) => {
+            const active = x.dataset.kpEx === 'bithumb';
             x.classList.toggle('chip-active', active);
             x.classList.toggle('text-[var(--muted-foreground)]', !active);
           });
         }
         state.sources.kimchi = { label: 'Upbit · Bithumb (김프)', status: 'live', detail: `${rows.length}종목 실시간${!upOk && btOk ? ' (빗썸)' : ''}` };
+      }
+
+      async function fetchStablecoinFlows() {
+        try {
+          const data = await fetchJson('https://stablecoins.llama.fi/stablecoins?includePrices=true', 9000);
+          const assets = Array.isArray(data?.peggedAssets) ? data.peggedAssets : [];
+          if (!assets.length) return;
+          let totalUsd = 0, prev1 = 0, prev7 = 0, prev30 = 0;
+          const list = [];
+          assets.forEach((a) => {
+            const cur = Number(a.circulating?.peggedUSD) || 0;
+            if (cur <= 0) return;
+            const p1 = Number(a.circulatingPrevDay?.peggedUSD) || cur;
+            const p7 = Number(a.circulatingPrevWeek?.peggedUSD) || cur;
+            const p30 = Number(a.circulatingPrevMonth?.peggedUSD) || cur;
+            totalUsd += cur; prev1 += p1; prev7 += p7; prev30 += p30;
+            list.push({
+              symbol: a.symbol || a.name,
+              name: a.name || a.symbol,
+              mcap: cur,
+              d1: cur - p1,
+              d7: cur - p7,
+              d30: cur - p30
+            });
+          });
+          list.sort((a, b) => b.mcap - a.mcap);
+          state.stableFlow = {
+            totalUsd,
+            d1: totalUsd - prev1,
+            d7: totalUsd - prev7,
+            d30: totalUsd - prev30,
+            list: list.slice(0, 8),
+            live: true
+          };
+        } catch (e) {}
+      }
+
+      async function fetchDerivExchanges() {
+        try {
+          const data = await fetchJson('https://api.coingecko.com/api/v3/derivatives/exchanges?order=open_interest_btc_desc&per_page=15', 8000);
+          if (!Array.isArray(data) || !data.length) return;
+          const btcPx = state.coins.find((c) => c.symbol === 'BTC')?.price || state.futures.list.find((f) => f.symbol === 'BTC')?.markPrice || 65000;
+          const rows = data.filter((x) => Number(x.open_interest_btc) > 0).map((x) => ({
+            name: String(x.name || '').replace(/\s*\((Futures|Derivatives)\)\s*/i, '').trim(),
+            rawName: x.name || '',
+            oiBtc: Number(x.open_interest_btc) || 0,
+            oiUsd: (Number(x.open_interest_btc) || 0) * btcPx,
+            vol24hUsd: (Number(x.trade_volume_24h_btc) || 0) * btcPx,
+            isDex: /hyperliquid|dydx|gmx|drift|vertex|aevo|jupiter|lighter|aster|paradex/i.test(x.name || '')
+          }));
+          const totalOi = rows.reduce((s, r) => s + r.oiUsd, 0) || 1;
+          rows.forEach((r) => { r.sharePct = (r.oiUsd / totalOi) * 100; });
+          state.derivExchanges = { list: rows.slice(0, 12), live: true };
+        } catch (e) {}
       }
 
       async function hydrateChainFlowTvlChanges() {
@@ -2033,7 +2242,7 @@
           ? { label: 'DefiLlama (체인흐름/TVL)', status: 'live', detail: `${state.chainFlow.list.length}체인 실시간` }
           : { label: 'DefiLlama (체인흐름/TVL)', status: 'fallback', detail: '샘플 대체' };
 
-        await Promise.allSettled([fetchKimchiData(), fetchGeckoTerminalMemes('solana')]);
+        await Promise.allSettled([fetchKimchiData(), fetchGeckoTerminalMemes('solana'), fetchStablecoinFlows(), fetchDerivExchanges()]);
 
         state.lastUpdated = new Date();
         refreshIcon.classList.remove('animate-spin');
@@ -2168,9 +2377,59 @@
         renderAllVisible();
       }
 
+      function renderMacroStrip() {
+        const el = document.getElementById('macroStrip');
+        if (!el) return;
+        const fx = state.fxKrw || 1410;
+        const t = state.tether;
+        const tKp = t.upbitKp != null ? t.upbitKp : t.bithumbKp;
+        const tSig = tKp == null ? ['로딩', 'var(--muted-foreground)'] : (tKp >= 3.5 ? ['과열 주의', 'var(--error)'] : (tKp < 0 ? ['역프 유리', 'var(--success)'] : ['보통', 'var(--muted-foreground)']));
+        const fngVal = state.fng.value;
+        const fngKo = { 'Extreme Fear': '극단적 공포', 'Fear': '공포', 'Neutral': '중립', 'Greed': '탐욕', 'Extreme Greed': '극단적 탐욕' }[state.fng.classification] || state.fng.classification;
+        const fngCol = fngVal <= 25 ? 'var(--error)' : (fngVal >= 75 ? 'var(--success)' : 'var(--warning)');
+        const sf = state.stableFlow;
+        const sfSign = sf.d7 >= 0 ? '+' : '-';
+        const sfCol = sf.d7 >= 0 ? 'var(--success)' : 'var(--error)';
+        const sfSig = sf.d7 > 2e8 ? '신규 유입' : (sf.d7 < -2e8 ? '자금 이탈' : '보합');
+
+        el.innerHTML = `
+          <button type="button" data-strip-tab="tools" class="macro-item flex items-center gap-1.5 pr-4 hover:opacity-80">
+            <span class="text-[var(--muted-foreground)]">테더 김프</span>
+            <strong class="tabular font-bold" style="color:${tKp != null && tKp >= 3.5 ? 'var(--error)' : (tKp != null && tKp < 0 ? 'var(--success)' : 'var(--foreground)')};">${tKp != null ? fmtPct(tKp) : '—'}</strong>
+            <span class="sig-pill" style="color:${tSig[1]};">${tSig[0]}</span>
+          </button>
+          <div class="macro-item flex items-center gap-1.5 px-4">
+            <span class="text-[var(--muted-foreground)]">원/달러</span>
+            <strong class="tabular font-bold">₩${Math.round(fx).toLocaleString('ko-KR')}</strong>
+          </div>
+          <button type="button" data-strip-tab="tools" class="macro-item flex items-center gap-1.5 px-4 hover:opacity-80">
+            <span class="text-[var(--muted-foreground)]">업비트 USDT</span>
+            <strong class="tabular font-bold">${t.upbitKrw ? '₩' + Math.round(t.upbitKrw).toLocaleString('ko-KR') : '—'}</strong>
+          </button>
+          <button type="button" data-strip-tab="tools" class="macro-item flex items-center gap-1.5 px-4 hover:opacity-80">
+            <span class="text-[var(--muted-foreground)]">빗썸 USDT</span>
+            <strong class="tabular font-bold">${t.bithumbKrw ? '₩' + Math.round(t.bithumbKrw).toLocaleString('ko-KR') : '—'}</strong>
+          </button>
+          <div class="macro-item flex items-center gap-1.5 px-4">
+            <span class="text-[var(--muted-foreground)]">공포·탐욕</span>
+            <strong class="tabular font-bold">${fngVal}</strong>
+            <span class="sig-pill" style="color:${fngCol};">${escapeHtml(fngKo)}</span>
+          </div>
+          <button type="button" data-strip-tab="radar" class="macro-item flex items-center gap-1.5 pl-4 hover:opacity-80">
+            <span class="text-[var(--muted-foreground)]">스테이블 7d</span>
+            <strong class="tabular font-bold" style="color:${sf.live ? sfCol : 'var(--muted-foreground)'};">${sf.live ? `${sfSign}$${(Math.abs(sf.d7) / 1e9).toFixed(2)}B` : '—'}</strong>
+            ${sf.live ? `<span class="sig-pill" style="color:${sfCol};">${sfSig}</span>` : ''}
+          </button>
+        `;
+        el.querySelectorAll('[data-strip-tab]').forEach((b) => { b.onclick = () => switchTab(b.dataset.stripTab); });
+        const th = document.getElementById('overviewTimeHint');
+        if (th && state.lastUpdated) th.textContent = `${state.lastUpdated.toLocaleTimeString('ko-KR', { hour12: false, hour: '2-digit', minute: '2-digit' })} 기준`;
+      }
+
       function renderAllVisible() {
         syncGuideVisibility();
         updateWatchlistBadge();
+        renderMacroStrip();
         if (state.activeTab === 'overview') renderOverview();
         else if (state.activeTab === 'futures') renderFuturesTab();
         else if (state.activeTab === 'memes') renderMemesTab();
@@ -2354,12 +2613,15 @@
                 <button type="button" data-star="${escapeHtml(c.id)}" class="star-btn text-sm leading-none" style="color:${watched ? 'var(--warning)' : 'var(--muted-foreground)'};">${watched ? '★' : '☆'}</button>
               </td>
               <td class="py-2.5 px-2">
-                <div class="min-w-0">
-                  <div class="font-semibold flex items-center gap-1.5">
-                    <span>${escapeHtml(c.symbol)}</span>
-                    <span class="px-1.5 py-0.5 rounded text-xs font-normal bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)] truncate max-w-[100px]">${escapeHtml(c.sector)}</span>
+                <div class="flex items-center gap-2 min-w-0">
+                  ${c.image ? `<img src="${escapeHtml(c.image)}" alt="" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full shrink-0" />` : ''}
+                  <div class="min-w-0">
+                    <div class="font-semibold flex items-center gap-1.5">
+                      <span>${escapeHtml(c.symbol)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-[11px] font-normal bg-[var(--content)] text-[var(--muted-foreground)] truncate max-w-[96px]">${escapeHtml(c.sector)}</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[140px]">${escapeHtml(c.name)}</div>
                   </div>
-                  <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[140px]">${escapeHtml(c.name)}</div>
                 </div>
               </td>
               <td class="py-2.5 px-2 text-right font-medium tabular">${fmtCurrency(c.price)}</td>
@@ -2489,8 +2751,61 @@
         drawFundingChart();
         updateRRCalculator();
         renderFuturesTable();
+        renderDerivExchanges();
         const ratios = await getDerivRatios(state.futures.lsSymbol);
         drawLsRatioChart(ratios);
+      }
+
+      function renderDerivExchanges() {
+        const list = state.derivExchanges.list;
+        const st = document.getElementById('derivExStatus');
+        const tbody = document.getElementById('derivExTbody');
+        if (!tbody) return;
+        if (st) st.textContent = state.derivExchanges.live ? `CoinGecko 실시간 (${list.length}개)` : 'API 제한 · 대기 중';
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">글로벌 선물 거래소 데이터를 불러오는 중입니다...</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map((ex, idx) => `
+          <tr class="table-row-hover">
+            <td class="px-2.5 text-[var(--muted-foreground)] tabular">${idx + 1}</td>
+            <td class="px-2 font-semibold">
+              <span>${escapeHtml(ex.name)}</span>
+              ${ex.isDex ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10.5px] font-bold" style="background-color:var(--content); color:var(--accent-dot, var(--primary));">DEX</span>` : ''}
+            </td>
+            <td class="px-2 text-right font-semibold tabular">${fmtCurrency(ex.oiUsd, { compact: true })}</td>
+            <td class="px-2 text-right tabular text-[var(--muted-foreground)]">${fmtCurrency(ex.vol24hUsd, { compact: true })}</td>
+            <td class="px-2.5 text-right tabular font-medium">${ex.sharePct.toFixed(1)}%</td>
+          </tr>
+        `).join('');
+
+        const canvas = document.getElementById('derivExCanvas');
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas);
+        const colors = getThemeColors();
+        const top = list.slice(0, 10);
+        const maxOi = Math.max(1, ...top.map((x) => x.oiUsd));
+        const padL = 96, padR = 64, padT = 8, padB = 10;
+        const cw = w - padL - padR, ch = h - padT - padB;
+        const rowH = ch / top.length;
+
+        top.forEach((ex, i) => {
+          const y = padT + i * rowH;
+          const bw = Math.max(4, (ex.oiUsd / maxOi) * cw);
+          ctx.fillStyle = ex.isDex ? colors.warning : colors.chart1;
+          ctx.fillRect(padL, y + rowH * 0.22, bw, rowH * 0.56);
+
+          ctx.fillStyle = colors.fg;
+          ctx.font = '600 11.5px -apple-system, sans-serif';
+          ctx.textAlign = 'right';
+          const lbl = ex.name.length > 12 ? ex.name.slice(0, 11) + '…' : ex.name;
+          ctx.fillText(lbl, padL - 8, y + rowH * 0.62);
+
+          ctx.fillStyle = colors.muted;
+          ctx.font = '600 11px -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(fmtCurrency(ex.oiUsd, { compact: true }), padL + bw + 6, y + rowH * 0.62);
+        });
       }
 
       function drawFundingChart() {
@@ -2796,12 +3111,17 @@
           <tr class="table-row-hover cursor-pointer" data-radar-id="${escapeHtml(c.id)}">
             <td class="py-2.5 px-3 text-[var(--muted-foreground)] tabular">${c.rankVal}</td>
             <td class="py-2.5 px-2">
-              <div class="font-semibold flex items-center gap-1.5">
-                <span>${escapeHtml(c.symbol)}</span>
-                <span class="px-1.5 py-0.5 rounded text-xs font-normal bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">${escapeHtml(c.sector)}</span>
-                <a href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer" data-cg-link="1" class="text-xs font-normal text-[var(--link)] hover:underline">↗</a>
+              <div class="flex items-center gap-2 min-w-0">
+                ${c.image ? `<img src="${escapeHtml(c.image)}" alt="" loading="lazy" onerror="this.style.display='none'" class="w-5 h-5 rounded-full shrink-0" />` : ''}
+                <div class="min-w-0">
+                  <div class="font-semibold flex items-center gap-1.5">
+                    <span>${escapeHtml(c.symbol)}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[11px] font-normal bg-[var(--content)] text-[var(--muted-foreground)]">${escapeHtml(c.sector)}</span>
+                    <a href="https://www.coingecko.com/en/coins/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer" data-cg-link="1" class="text-xs font-normal text-[var(--link)] hover:underline">↗</a>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[160px]">${escapeHtml(c.name)}</div>
+                </div>
               </div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate max-w-[160px]">${escapeHtml(c.name)}</div>
             </td>
             <td class="py-2.5 px-2 text-right font-medium tabular">${fmtCurrency(c.price)}</td>
             <td class="py-2.5 px-2 text-right font-medium tabular" style="${pctColorStyle(c.ret)}">${fmtPct(c.ret)}</td>
@@ -2814,9 +3134,67 @@
         tbody.querySelectorAll('tr[data-radar-id]').forEach((tr) => { tr.onclick = () => openCoinDrawer(tr.dataset.radarId); });
 
         renderChainFlow();
+        renderStablecoinFlows();
         if (!state.chainFlow.tvlHydrated && !state.chainFlow.loadingTvl && state.sources.llama.status === 'live') {
           hydrateChainFlowTvlChanges();
         }
+      }
+
+      function renderStablecoinFlows() {
+        const sf = state.stableFlow;
+        const kpiEl = document.getElementById('stableFlowKpis');
+        const tbody = document.getElementById('stableFlowTbody');
+        const stEl = document.getElementById('stableFlowStatus');
+        if (!kpiEl || !tbody) return;
+        const fmtDelta = (v) => {
+          const sign = v >= 0 ? '+' : '-';
+          const av = Math.abs(v);
+          if (av >= 1e9) return `${sign}$${(av / 1e9).toFixed(2)}B`;
+          if (av >= 1e6) return `${sign}$${(av / 1e6).toFixed(1)}M`;
+          return `${sign}$${Math.round(av).toLocaleString()}`;
+        };
+        if (stEl) stEl.textContent = sf.live ? `DefiLlama 실시간 (${sf.list.length}종)` : '로딩 중...';
+        if (!sf.live || !sf.list.length) {
+          kpiEl.innerHTML = `<div class="col-span-4 text-xs text-[var(--muted-foreground)] py-2">스테이블코인 자금 흐름을 불러오는 중입니다...</div>`;
+          tbody.innerHTML = '';
+          return;
+        }
+        const sig7 = sf.d7 > 2e8 ? ['신규 현금 유입', 'var(--success)'] : (sf.d7 < -2e8 ? ['자금 이탈 주의', 'var(--error)'] : ['보합·관망', 'var(--muted-foreground)']);
+        kpiEl.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">전체 스테이블 시총</div>
+            <div class="text-lg font-bold tabular mt-1">$${(sf.totalUsd / 1e9).toFixed(2)}B</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">시장 전체 대기 현금 규모</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">1일 순유입</div>
+            <div class="text-lg font-bold tabular mt-1" style="${pctColorStyle(sf.d1)}">${fmtDelta(sf.d1)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">전일 대비 발행/소각 변화</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="flex items-center justify-between gap-1"><span class="text-xs text-[var(--muted-foreground)]">7일 순유입</span><span class="sig-pill" style="color:${sig7[1]};">${sig7[0]}</span></div>
+            <div class="text-lg font-bold tabular mt-1" style="${pctColorStyle(sf.d7)}">${fmtDelta(sf.d7)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">단기 알트·밈 수급 체력</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">30일 순유입</div>
+            <div class="text-lg font-bold tabular mt-1" style="${pctColorStyle(sf.d30)}">${fmtDelta(sf.d30)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">중기 유동성 방향성</div>
+          </div>
+        `;
+        tbody.innerHTML = sf.list.map((s) => {
+          const share = sf.totalUsd > 0 ? (s.mcap / sf.totalUsd) * 100 : 0;
+          return `
+            <tr class="table-row-hover">
+              <td class="px-3 font-semibold">${escapeHtml(s.symbol)} <span class="text-xs font-normal text-[var(--muted-foreground)] ml-1">${escapeHtml(s.name)}</span></td>
+              <td class="px-2 text-right font-semibold tabular">$${(s.mcap / 1e9).toFixed(2)}B</td>
+              <td class="px-2 text-right tabular" style="${pctColorStyle(s.d1)}">${fmtDelta(s.d1)}</td>
+              <td class="px-2 text-right font-semibold tabular" style="${pctColorStyle(s.d7)}">${fmtDelta(s.d7)}</td>
+              <td class="px-2 text-right tabular" style="${pctColorStyle(s.d30)}">${fmtDelta(s.d30)}</td>
+              <td class="px-3 text-right tabular text-[var(--muted-foreground)]">${share.toFixed(1)}%</td>
+            </tr>
+          `;
+        }).join('');
       }
 
       function renderChainFlow() {
@@ -3536,31 +3914,61 @@
         const kp = state.kimchiList.find((k) => k.symbol === coin.symbol);
         const watched = state.watchlist.includes(coin.id);
 
+        const bulls = [], bears = [];
+        if (coin.athDrop != null && coin.athDrop <= -55) bulls.push(`고점 대비 ${coin.athDrop.toFixed(0)}% 하락해 상승 여력(R:R)이 커요`);
+        if (coin.rsBtc > 2) bulls.push(`최근 7일 BTC보다 ${fmtPct(coin.rsBtc)} 강하게 움직이고 있어요`);
+        if (coin.fdvMc != null && coin.fdvMc <= 1.5) bulls.push(`FDV/MC ${coin.fdvMc.toFixed(2)}배로 추가 언락 매물 부담이 낮아요`);
+        if (coin.volMc >= 12) bulls.push(`시총 대비 거래량 ${coin.volMc.toFixed(1)}%로 수급이 활발해요`);
+        if (perp && perp.aprPct < 0) bulls.push(`선물 음수 펀딩(${fmtPct(perp.aprPct)})으로 숏 스퀴즈 여지가 있어요`);
+        if (!bulls.length) bulls.push('현재 중립 구간으로, 거래량 증가와 BTC 대비 반등 신호를 관찰해 보세요');
+
+        if (coin.fdvMc != null && coin.fdvMc >= 2.5) bears.push(`FDV/MC ${coin.fdvMc.toFixed(2)}배 — 미유통 물량 언락 압력을 꼭 확인하세요`);
+        if (coin.rsi >= 70) bears.push(`RSI ${coin.rsi.toFixed(1)} 단기 과매수 구간 — 추격 매수보다 눌림목 대기 권장`);
+        if (coin.rsBtc < -3) bears.push(`최근 7일 BTC 대비 약세(${fmtPct(coin.rsBtc)})로 추세 확인이 필요해요`);
+        if (perp && perp.aprPct >= 30) bears.push(`선물 펀딩 APR ${fmtPct(perp.aprPct)} 롱 과열 — 급락 청산 휩소 주의`);
+        if (kp && (kp.upbitKp ?? kp.bithumbKp ?? 0) >= 4) bears.push(`김치 프리미엄 +4%↑ 과열 구간 — 국내 원화 추격 매수 불리`);
+        if (!bears.length) bears.push('뚜렷한 과열·희석 경보는 없지만, 진입 전 반드시 손절가(SL)를 먼저 설정하세요');
+
         document.getElementById('drawerBackdrop').classList.remove('hidden');
         document.getElementById('detailDrawer').classList.remove('hidden');
         document.getElementById('drawerContent').innerHTML = `
           <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-lg font-bold">${escapeHtml(coin.name)}</h2>
-                <span class="px-2 py-0.5 rounded text-xs bg-[var(--content)] border border-[var(--border)]">${escapeHtml(coin.symbol)}</span>
-                <span class="px-2 py-0.5 rounded text-xs text-[var(--muted-foreground)] bg-[var(--content)]">${escapeHtml(coin.sector)}</span>
-              </div>
-              <div class="flex items-baseline gap-2.5 mt-1.5 tabular">
-                <span class="text-2xl font-bold">${fmtCurrency(coin.price)}</span>
-                <span class="text-sm font-semibold" style="${pctColorStyle(coin.change24h)}">${fmtPct(coin.change24h)} (24h)</span>
+            <div class="flex items-start gap-2.5">
+              ${coin.image ? `<img src="${escapeHtml(coin.image)}" alt="" onerror="this.style.display='none'" class="w-8 h-8 rounded-full mt-0.5 shrink-0" />` : ''}
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-lg font-bold">${escapeHtml(coin.name)}</h2>
+                  <span class="px-2 py-0.5 rounded text-xs bg-[var(--content)] border border-[var(--border)]">${escapeHtml(coin.symbol)}</span>
+                  <span class="px-2 py-0.5 rounded text-xs text-[var(--muted-foreground)] bg-[var(--content)]">${escapeHtml(coin.sector)}</span>
+                </div>
+                <div class="flex items-baseline gap-2.5 mt-1.5 tabular">
+                  <span class="text-2xl font-bold">${fmtCurrency(coin.price)}</span>
+                  <span class="text-sm font-semibold" style="${pctColorStyle(coin.change24h)}">${fmtPct(coin.change24h)} (24h)</span>
+                </div>
               </div>
             </div>
-            <button id="closeDrawerBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs">닫기</button>
+            <button id="closeDrawerBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">닫기</button>
           </div>
 
           <!-- R:R Verdict Box -->
-          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--content)] p-3 text-xs space-y-1">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 text-xs space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="font-semibold">🎯 고 R:R 종합 진단</span>
+              <span class="font-bold">🎯 고 R:R 종합 진단</span>
               <span class="font-bold tabular" style="color:${coin.rrScore >= 72 ? 'var(--success)' : (coin.rrScore >= 55 ? 'var(--warning)' : 'var(--muted-foreground)')};">${coin.rrScore} / 100점</span>
             </div>
             <div class="text-[var(--muted-foreground)]">${coin.rrReasons?.length ? coin.rrReasons.map((r) => `• ${escapeHtml(r)}`).join('  ') : '• 중립 구간'}</div>
+          </div>
+
+          <!-- Bull vs Bear Plain-Korean Summary (ARASEO style) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="surface-card rounded-xl p-3 space-y-1">
+              <div class="font-bold" style="color:var(--success);">커질 이유 (긍정 포인트)</div>
+              <ul class="space-y-1 text-[var(--muted-foreground)] leading-relaxed">${bulls.slice(0, 3).map((b) => `<li>• ${escapeHtml(b)}</li>`).join('')}</ul>
+            </div>
+            <div class="surface-card rounded-xl p-3 space-y-1">
+              <div class="font-bold" style="color:var(--error);">막힐 이유 (주의 리스크)</div>
+              <ul class="space-y-1 text-[var(--muted-foreground)] leading-relaxed">${bears.slice(0, 3).map((b) => `<li>• ${escapeHtml(b)}</li>`).join('')}</ul>
+            </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -3644,19 +4052,19 @@
         document.addEventListener('click', (e) => { if (!statusPop.contains(e.target) && !statusBtn.contains(e.target)) statusPop.classList.add('hidden'); });
 
         function applyTheme(mode) {
-          const isLight = mode === 'light';
-          document.documentElement.classList.toggle('light', isLight);
+          const isDark = mode === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
           const btn = document.getElementById('themeToggle');
-          if (btn) btn.textContent = isLight ? '🌙 다크' : '☀️ 라이트';
-          try { localStorage.setItem('cryptolens_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+          if (btn) btn.textContent = isDark ? '☀️ 라이트' : '🌙 다크';
+          try { localStorage.setItem('cryptolens_theme_v2', isDark ? 'dark' : 'light'); } catch (e) {}
           window.dispatchEvent(new Event('themechange'));
         }
-        const savedTheme = (() => { try { return localStorage.getItem('cryptolens_theme') || 'dark'; } catch (e) { return 'dark'; } })();
-        document.documentElement.classList.toggle('light', savedTheme === 'light');
+        const savedTheme = (() => { try { return localStorage.getItem('cryptolens_theme_v2') || 'light'; } catch (e) { return 'light'; } })();
+        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
         const themeBtnEl = document.getElementById('themeToggle');
         if (themeBtnEl) {
-          themeBtnEl.textContent = savedTheme === 'light' ? '🌙 다크' : '☀️ 라이트';
-          themeBtnEl.onclick = () => applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+          themeBtnEl.textContent = savedTheme === 'dark' ? '☀️ 라이트' : '🌙 다크';
+          themeBtnEl.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
         }
         document.getElementById('currencyToggle').onclick = (e) => { state.currency = state.currency === 'USD' ? 'KRW' : 'USD'; e.currentTarget.textContent = state.currency; renderAllVisible(); };
         document.getElementById('refreshBtn').onclick = () => { state.seriesCache = {}; state.categoryCache = {}; state.memes.cache = {}; loadAllData(); };
@@ -3836,6 +4244,27 @@
             state.unlock.view = b.dataset.unlockView; renderUnlocks();
           };
         });
+        document.getElementById('exportUnlockIcsBtn').onclick = () => {
+          const all = [...DEFAULT_UNLOCKS, ...state.customUnlocks];
+          const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CryptoLens Lab//Token Unlocks//KO'];
+          all.forEach((u) => {
+            const dStr = String(u.date || '').replace(/-/g, '');
+            if (!/^\d{8}$/.test(dStr)) return;
+            lines.push(
+              'BEGIN:VEVENT',
+              `UID:${u.id}@cryptolens.lab`,
+              `DTSTART;VALUE=DATE:${dStr}`,
+              `SUMMARY:[언락] ${u.symbol} $${Number(u.usdM || 0).toFixed(1)}M (${Number(u.pctCirc || 0).toFixed(2)}%)`,
+              `DESCRIPTION:${u.name || u.symbol} - ${u.type || ''} ${u.note || ''}`,
+              'END:VEVENT'
+            );
+          });
+          lines.push('END:VCALENDAR');
+          const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = 'cryptolens_unlocks.ics'; a.click();
+          URL.revokeObjectURL(url);
+        };
         document.getElementById('toggleAddUnlockBtn').onclick = () => document.getElementById('addUnlockForm').classList.toggle('hidden');
         document.getElementById('saveUnlockBtn').onclick = () => {
           const sym = document.getElementById('ulSymbol').value.trim().toUpperCase(), dt = document.getElementById('ulDate').value, usd = Number(document.getElementById('ulUsdM').value), pct = Number(document.getElementById('ulPct').value) || 0;
